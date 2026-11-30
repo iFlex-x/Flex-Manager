@@ -1,0 +1,11 @@
+Student Name:[محمد مهدی جوهری فرد]
+Student ID: [04121129705048]
+
+Project Name: Flex Manager
+
+GitHub Repository:
+https://github.com/iFlex-x/Flex-Manager
+
+Demo Link: https://iflex-x.github.io/Flex-Manager/
+
+Project Type: Web Application
