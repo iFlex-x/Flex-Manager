@@ -91,16 +91,20 @@ Additional modules provide supporting functionality and improve the overall user
 The following screenshots demonstrate the main interfaces of Flex Manager.
 
 ### Dashboard
-![Dashboard](designs/dashboard.png)
+![Dashboard](designs/Dashboard.png)
 
 ### Tool Manager
-![Tool Manager](designs/tools.png)
+![Tool Manager](designs/Tool%20manager.png)
 
 ### Account Manager
-![Account Manager](designs/accounts.png)
+![Account Manager](designs/Accounts.png)
+
+### Usage Monitor
+![Usage Monitor](designs/Usage%20Monitor.png)
 
 ### Workspace Manager
-![Workspace Manager](designs/workspaces.png)
+![Workspace Manager](designs/WorkSpace.png)
+
 
 ## 9. Demo and Installation
 
