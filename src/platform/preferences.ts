@@ -1,9 +1,13 @@
 import type { Lang } from '../i18n/translations'
+import type { QuotaUnit } from '../core/types'
 
 export type ThemeMode = 'system' | 'light' | 'dark'
 
 const THEME_KEY = 'flex-manager:theme'
 const LANG_KEY = 'flex-manager:lang'
+const UNIT_KEY = 'flex-manager:default-unit'
+
+const UNITS: QuotaUnit[] = ['tokens', 'messages', 'requests', 'credits', 'usd', 'days']
 
 function safeGet(key: string): string | null {
   try {
@@ -15,7 +19,7 @@ function safeGet(key: string): string | null {
 
 export function getStoredTheme(): ThemeMode {
   const value = safeGet(THEME_KEY)
-  return value === 'light' || value === 'dark' || value === 'system' ? value : 'system'
+  return value === 'light' || value === 'dark' || value === 'system' ? value : 'dark'
 }
 
 export function getStoredLang(): Lang {
@@ -47,6 +51,19 @@ export function saveTheme(mode: ThemeMode): void {
 export function saveLang(lang: Lang): void {
   try {
     localStorage.setItem(LANG_KEY, lang)
+  } catch {
+    // ignore
+  }
+}
+
+export function getDefaultUnit(): QuotaUnit {
+  const value = safeGet(UNIT_KEY)
+  return UNITS.includes(value as QuotaUnit) ? (value as QuotaUnit) : 'tokens'
+}
+
+export function saveDefaultUnit(unit: QuotaUnit): void {
+  try {
+    localStorage.setItem(UNIT_KEY, unit)
   } catch {
     // ignore
   }

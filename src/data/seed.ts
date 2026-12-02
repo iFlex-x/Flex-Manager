@@ -1,4 +1,4 @@
-import type { Account, AppData, UsageEvent } from '../core/types'
+import type { Account, AppData, Tool, UsageEvent, Workspace } from '../core/types'
 
 const DAY = 86_400_000
 
@@ -6,98 +6,103 @@ function iso(offsetDays: number, hourShift = 0): string {
   return new Date(Date.now() + offsetDays * DAY + hourShift * 3_600_000).toISOString()
 }
 
-/** داده‌ی نمونه برای نمایش دمو. با «بازنشانی» همیشه همین دوباره ساخته می‌شود. */
+/**
+ * داده‌ی نمونه‌ی اولیه. فقط یک‌بار (وقتی localStorage خالی است) ساخته می‌شود
+ * و بعد از آن هر تغییر کاربر در همان مرورگر ذخیره می‌گردد.
+ */
 export function seedData(): AppData {
   const createdAt = iso(-30)
+  const workspace: Workspace = {
+    id: 'ws-main',
+    name: 'Main Workspace',
+    isDefault: true,
+    createdAt,
+  }
+
+  const tools: Tool[] = [
+    {
+      id: 'tool-lmarena',
+      workspaceId: 'ws-main',
+      name: 'Lm Arena',
+      providerId: 'custom',
+      category: 'assistant',
+      connected: true,
+      url: 'https://lmarena.ai',
+      color: '#38bdf8',
+      createdAt: iso(0, -3),
+      updatedAt: iso(0, -3),
+    },
+    {
+      id: 'tool-pycharm',
+      workspaceId: 'ws-main',
+      name: 'pycharm',
+      providerId: 'custom',
+      category: 'developer',
+      connected: true,
+      url: 'https://www.jetbrains.com/pycharm/',
+      color: '#fb7185',
+      createdAt: iso(0, -5),
+      updatedAt: iso(0, -5),
+    },
+    {
+      id: 'tool-claude',
+      workspaceId: 'ws-main',
+      name: 'Claude',
+      providerId: 'claude',
+      category: 'idle',
+      connected: false,
+      url: 'https://claude.ai',
+      createdAt: iso(-2),
+      updatedAt: iso(-2),
+    },
+  ]
 
   const accounts: Account[] = [
     {
       id: 'acc-deepseek',
+      workspaceId: 'ws-main',
       providerId: 'deepseek',
-      label: 'DeepSeek · Main account',
-      plan: 'Pay-as-you-go',
+      label: 'DeepSeek',
+      plan: 'API — pay as you go',
       unit: 'usd',
       limitKind: 'balance',
       quotaTotal: 20,
-      quotaUsed: 14.6,
-      lastCheckedAt: iso(0, -2),
-      note: 'Balance read from the official API.',
-      createdAt,
-      updatedAt: iso(0),
-    },
-    {
-      id: 'acc-chatgpt',
-      providerId: 'chatgpt',
-      label: 'ChatGPT · Free',
-      plan: 'Free',
-      unit: 'messages',
-      limitKind: 'rolling',
-      quotaTotal: 40,
-      quotaUsed: 36,
-      resetAt: iso(0, 5),
-      note: '5-hour rolling window.',
-      createdAt,
-      updatedAt: iso(0),
-    },
-    {
-      id: 'acc-claude',
-      providerId: 'claude',
-      label: 'Claude · Free',
-      plan: 'Free',
-      unit: 'messages',
-      limitKind: 'rolling',
-      quotaTotal: 30,
-      quotaUsed: 12,
-      resetAt: iso(0, 8),
-      createdAt,
-      updatedAt: iso(0),
-    },
-    {
-      id: 'acc-gemini',
-      providerId: 'gemini',
-      label: 'Gemini · AI Studio',
-      plan: 'Free tier',
-      unit: 'requests',
-      limitKind: 'daily',
-      quotaTotal: 1500,
-      quotaUsed: 620,
-      resetAt: iso(1),
-      createdAt,
-      updatedAt: iso(0),
-    },
-    {
-      id: 'acc-openrouter',
-      providerId: 'openrouter',
-      label: 'OpenRouter · Credits',
-      plan: 'Prepaid',
-      unit: 'usd',
-      limitKind: 'balance',
-      quotaTotal: 10,
-      quotaUsed: 9.7,
+      quotaUsed: 16.4,
       lastCheckedAt: iso(0, -1),
       createdAt,
-      updatedAt: iso(0),
+      updatedAt: iso(0, -1),
     },
   ]
 
-  const events: UsageEvent[] = []
-  const add = (accountId: string, amount: number, daysAgo: number) => {
-    events.push({
-      id: `${accountId}-${daysAgo}`,
-      accountId,
-      amount,
-      at: iso(-daysAgo),
-      note: 'Daily usage',
-    })
-  }
+  const events: UsageEvent[] = [
+    {
+      id: 'evt-lmarena-1',
+      workspaceId: 'ws-main',
+      toolId: 'tool-lmarena',
+      accountId: 'acc-deepseek',
+      amount: 0,
+      durationSec: 0,
+      at: iso(0, -3),
+      note: '',
+    },
+    {
+      id: 'evt-pycharm-1',
+      workspaceId: 'ws-main',
+      toolId: 'tool-pycharm',
+      amount: 0,
+      durationSec: 0,
+      at: iso(0, -3),
+      note: '',
+    },
+  ]
 
-  for (let d = 6; d >= 0; d--) {
-    add('acc-deepseek', 1.4 + (d % 3) * 0.2, d)
-    add('acc-chatgpt', 4 + (d % 2), d)
-    add('acc-claude', 2, d)
-    add('acc-gemini', 80, d)
-    add('acc-openrouter', 0.9, d)
+  return {
+    version: 2,
+    profile: { name: 'Ario Johari', role: 'Admin' },
+    workspaces: [workspace],
+    tools,
+    accounts,
+    events,
+    dismissedNotifications: [],
   }
-
-  return { version: 1, accounts, events }
 }

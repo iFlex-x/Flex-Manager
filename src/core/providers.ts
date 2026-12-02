@@ -1,7 +1,7 @@
 import type { ProviderDef } from './types'
 
 // فهرست سرویس‌ها. `supportsApi` یعنی «چک خودکار سهمیه از نظر فنی/قانونی ممکن است».
-// بقیه فقط با ثبت دستی مدیریت می‌شوند.
+// نام برندها عمداً ترجمه نمی‌شود؛ فقط سرویس «custom» در UI بر اساس زبان برچسب می‌گیرد.
 export const PROVIDERS: ProviderDef[] = [
   {
     id: 'deepseek',
@@ -12,7 +12,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultUnit: 'usd',
     defaultLimitKind: 'balance',
     docsUrl: 'https://api-docs.deepseek.com/api/get-user-balance',
-    notes: 'موجودی از endpoint رسمی /user/balance خوانده می‌شود.',
+    website: 'https://platform.deepseek.com',
   },
   {
     id: 'openai',
@@ -22,27 +22,27 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: true,
     defaultUnit: 'usd',
     defaultLimitKind: 'monthly',
-    notes: 'مصرف با کلید سازمانی/ادمین قابل خواندن است.',
+    website: 'https://platform.openai.com',
   },
   {
     id: 'chatgpt',
-    name: 'ChatGPT (Web)',
+    name: 'ChatGPT',
     short: 'GPT',
     color: '#0ea5a4',
     supportsApi: false,
     defaultUnit: 'messages',
     defaultLimitKind: 'rolling',
-    notes: 'اکانت وب رایگان — API سهمیه ندارد؛ ثبت دستی.',
+    website: 'https://chatgpt.com',
   },
   {
     id: 'claude',
-    name: 'Claude (Web)',
+    name: 'Claude',
     short: 'CL',
     color: '#d97757',
     supportsApi: false,
     defaultUnit: 'messages',
     defaultLimitKind: 'rolling',
-    notes: 'اکانت وب — ثبت دستی.',
+    website: 'https://claude.ai',
   },
   {
     id: 'gemini',
@@ -52,7 +52,7 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: false,
     defaultUnit: 'requests',
     defaultLimitKind: 'daily',
-    notes: 'سهمیه‌ی روزانه — ثبت دستی/نیمه‌خودکار.',
+    website: 'https://gemini.google.com',
   },
   {
     id: 'grok',
@@ -62,7 +62,7 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: false,
     defaultUnit: 'messages',
     defaultLimitKind: 'rolling',
-    notes: 'اکانت وب — ثبت دستی.',
+    website: 'https://grok.com',
   },
   {
     id: 'mistral',
@@ -72,7 +72,7 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: true,
     defaultUnit: 'tokens',
     defaultLimitKind: 'monthly',
-    notes: 'مصرف با کلید API قابل خواندن است.',
+    website: 'https://console.mistral.ai',
   },
   {
     id: 'openrouter',
@@ -82,7 +82,7 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: true,
     defaultUnit: 'usd',
     defaultLimitKind: 'balance',
-    notes: 'اعتبار باقی‌مانده با کلید API قابل خواندن است.',
+    website: 'https://openrouter.ai',
   },
   {
     id: 'groq',
@@ -92,17 +92,16 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: true,
     defaultUnit: 'tokens',
     defaultLimitKind: 'daily',
-    notes: 'مصرف با کلید API قابل خواندن است.',
+    website: 'https://console.groq.com',
   },
   {
     id: 'custom',
-    name: 'سرویس دیگر',
+    name: 'Other',
     short: '?',
     color: '#64748b',
     supportsApi: false,
     defaultUnit: 'tokens',
     defaultLimitKind: 'monthly',
-    notes: 'سرویس دلخواه — ثبت دستی.',
   },
 ]
 

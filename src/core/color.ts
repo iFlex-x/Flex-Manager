@@ -3,40 +3,21 @@ export interface UsageColors {
   soft: string
 }
 
-interface Stop {
-  p: number
-  hue: number
-}
-
 /**
- * مقیاس رنگ بر اساس بازه‌های درخواستی:
- *   ۰–۲۰٪  سبز        (hue 142)
- *   ۲۰–۴۰٪ سبز→زرد    (142 → 48)
- *   ۴۰–۶۰٪ زرد        (hue 48)
- *   ۶۰–۸۰٪ زرد→نارنجی (48 → 25)
- *   ۸۰–۱۰۰٪ نارنجی→قرمز (25 → 0)
- * بین نقاط به‌صورت خطی درهم‌آمیخته می‌شود تا انتقال نرم باشد.
+ * مقیاس رنگ مصرف بر اساس بازه‌های مشخص:
+ *   ۰–۲۰٪   سبز
+ *   ۲۰–۴۰٪  سبز → زرد
+ *   ۴۰–۶۰٪  زرد
+ *   ۶۰–۸۰٪  نارنجی
+ *   ۸۰–۱۰۰٪ قرمز
+ * فقط بازه‌ی ۲۰–۴۰٪ به‌صورت پیوسته ترکیب می‌شود تا گذار نرم باشد.
  */
-const STOPS: Stop[] = [
-  { p: 0, hue: 142 },
-  { p: 20, hue: 142 },
-  { p: 40, hue: 48 },
-  { p: 60, hue: 48 },
-  { p: 80, hue: 25 },
-  { p: 100, hue: 0 },
-]
-
 function hueFor(p: number): number {
-  for (let i = 1; i < STOPS.length; i++) {
-    const a = STOPS[i - 1]
-    const b = STOPS[i]
-    if (p <= b.p) {
-      const span = b.p - a.p || 1
-      const t = (p - a.p) / span
-      return a.hue + (b.hue - a.hue) * t
-    }
-  }
-  return STOPS[STOPS.length - 1].hue
+  if (p < 20) return 142
+  if (p < 40) return 142 + ((48 - 142) * (p - 20)) / 20
+  if (p < 60) return 48
+  if (p < 80) return 25
+  return 0
 }
 
 export function usageColors(percent: number): UsageColors {

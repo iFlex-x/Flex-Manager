@@ -1,34 +1,109 @@
-import { useEffect, useMemo, useState } from 'react'
-import { getProvider } from './core/providers'
-import { metricsFor } from './core/quota'
-import { formatNumber, formatPercent } from './core/format'
-import { getDict, type Lang } from './i18n/translations'
-import { clearData, loadData, saveData } from './platform/storage'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AppContext, type AppApi, type ConfirmRequest } from './app/context'
+import { readSection, sectionTitle, sectionPath, type Section } from './app/router'
 import {
-  applyLang, applyTheme, getStoredLang, getStoredTheme, saveLang, saveTheme, type ThemeMode,
+  loadActiveWorkspace,
+  loadData,
+  saveActiveWorkspace,
+  saveData,
+} from './platform/storage'
+import {
+  applyLang,
+  applyTheme,
+  getDefaultUnit,
+  getStoredLang,
+  getStoredTheme,
+  saveDefaultUnit,
+  saveLang,
+  saveTheme,
+  type ThemeMode,
 } from './platform/preferences'
-import type { AppData } from './core/types'
-import { APP_VERSION } from './core/version'
-import AddAccountDialog from './components/AddAccountDialog'
-import UsageEntryDialog from './components/UsageEntryDialog'
+import { notificationsFor } from './core/derive'
+import type { Account, AppData, Profile, QuotaUnit, Tool, UsageEvent, Workspace } from './core/types'
+import { getDict, type Lang } from './i18n/translations'
+import Sidebar from './components/Sidebar'
+import Topbar from './components/Topbar'
+import Toasts, { type ToastItem } from './components/Toasts'
+import ConfirmDialog from './components/ConfirmDialog'
+import ToolDialog from './dialogs/ToolDialog'
+import AccountDialog from './dialogs/AccountDialog'
+import UsageDialog from './dialogs/UsageDialog'
+import WorkspaceDialog from './dialogs/WorkspaceDialog'
+import Dashboard from './pages/Dashboard'
+import ToolsPage from './pages/ToolsPage'
+import AccountsPage from './pages/AccountsPage'
+import WorkspacesPage from './pages/WorkspacesPage'
+import UsagePage from './pages/UsagePage'
+import ActivityPage from './pages/ActivityPage'
+import BackupPage from './pages/BackupPage'
+import SettingsPage from './pages/SettingsPage'
 
-import './components/dialog.css'
-
-const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
+type DialogState =
+  | { kind: 'tool'; tool?: Tool }
+  | { kind: 'account'; account?: Account }
+  | { kind: 'usage'; event?: UsageEvent }
+  | { kind: 'workspace'; workspace?: Workspace }
 
 export default function App() {
   const [data, setData] = useState<AppData>(() => loadData())
-  const [lang, setLang] = useState<Lang>(() => getStoredLang())
-  const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme())
-  const [activeSection, setActiveSection] = useState('dashboard')
-  const [addOpen, setAddOpen] = useState(false)
-  const [usageOpen, setUsageOpen] = useState(false)
+  const [lang, setLanguageState] = useState<Lang>(() => getStoredLang())
+  const [theme, setThemeState] = useState<ThemeMode>(() => getStoredTheme())
+  const [defaultUnit, setDefaultUnitState] = useState<QuotaUnit>(() => getDefaultUnit())
+  const [section, setSection] = useState<Section>(() => readSection())
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [dialog, setDialog] = useState<DialogState | null>(null)
+  const [confirmState, setConfirmState] = useState<ConfirmRequest | null>(null)
+  const [toasts, setToasts] = useState<ToastItem[]>([])
+  const toastCounter = useRef(0)
+
+  const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>(() => {
+    const stored = loadActiveWorkspace()
+    if (stored && data.workspaces.some((workspace) => workspace.id === stored)) return stored
+    return data.workspaces.find((workspace) => workspace.isDefault)?.id ?? data.workspaces[0].id
+  })
 
   const t = getDict(lang)
+  const workspace = (data.workspaces.find((item) => item.id === activeWorkspaceId) ??
+    data.workspaces.find((item) => item.isDefault) ??
+    data.workspaces[0]) as Workspace
+
+  const notifications = useMemo(
+    () => notificationsFor(data, workspace.id, t, lang),
+    [data, workspace.id, t, lang],
+  )
+  const unreadNotifications = useMemo(
+    () =>
+      notifications.filter(
+        (notification) => !data.dismissedNotifications.includes(notification.id),
+      ),
+    [notifications, data.dismissedNotifications],
+  )
+
+  const notify = useCallback((message: string) => {
+    const id = ++toastCounter.current
+    setToasts((items) => [...items, { id, message }])
+    window.setTimeout(() => {
+      setToasts((items) => items.filter((item) => item.id !== id))
+    }, 2800)
+  }, [])
 
   useEffect(() => {
     saveData(data)
   }, [data])
+
+  useEffect(() => {
+    applyTheme(theme)
+    saveTheme(theme)
+    if (theme !== 'system' || typeof window.matchMedia !== 'function') return
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = () => applyTheme('system')
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [theme])
+
+  function setTheme(next: ThemeMode) {
+    setThemeState(next)
+  }
 
   useEffect(() => {
     applyLang(lang)
@@ -36,272 +111,293 @@ export default function App() {
   }, [lang])
 
   useEffect(() => {
-    applyTheme(theme)
-    saveTheme(theme)
-  }, [theme])
+    saveDefaultUnit(defaultUnit)
+  }, [defaultUnit])
 
   useEffect(() => {
-    if (theme !== 'system') return
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => applyTheme('system')
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [theme])
+    saveActiveWorkspace(activeWorkspaceId)
+  }, [activeWorkspaceId])
 
-  const rows = useMemo(
-    () =>
-      data.accounts.map((account) => ({
-        account,
-        provider: getProvider(account.providerId),
-        metrics: metricsFor(account, data.events),
-      })),
-    [data],
+  useEffect(() => {
+    if (!data.workspaces.some((item) => item.id === activeWorkspaceId)) {
+      const fallback =
+        data.workspaces.find((item) => item.isDefault)?.id ?? data.workspaces[0]?.id
+      if (fallback) setActiveWorkspaceId(fallback)
+    }
+  }, [data.workspaces, activeWorkspaceId])
+
+  useEffect(() => {
+    const onPopState = () => setSection(readSection())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    document.title = `${sectionTitle(section, t)} · ${t.appTitle}`
+  }, [section, t])
+
+  useEffect(() => {
+    if (!mobileNavOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [mobileNavOpen])
+
+  const navigate = useCallback((next: Section) => {
+    const path = sectionPath(next)
+    if (window.location.pathname !== path) window.history.pushState(null, '', path)
+    setSection(next)
+    setMobileNavOpen(false)
+    window.scrollTo(0, 0)
+  }, [])
+
+  const setActiveWorkspace = useCallback((id: string) => {
+    setActiveWorkspaceId(id)
+  }, [])
+
+  const setLanguage = useCallback((next: Lang) => {
+    setLanguageState(next)
+  }, [])
+
+  const setDefaultUnit = useCallback((unit: QuotaUnit) => {
+    setDefaultUnitState(unit)
+  }, [])
+
+  const updateProfile = useCallback((profile: Profile) => {
+    setData((previous) => ({ ...previous, profile }))
+  }, [])
+
+  const markNotificationsRead = useCallback((ids: string[]) => {
+    if (ids.length === 0) return
+    setData((previous) => {
+      const merged = new Set(previous.dismissedNotifications)
+      ids.forEach((id) => merged.add(id))
+      return { ...previous, dismissedNotifications: [...merged] }
+    })
+  }, [])
+
+  const askConfirm = useCallback((request: ConfirmRequest) => {
+    setConfirmState(request)
+  }, [])
+
+  const openTool = useCallback((tool?: Tool) => setDialog({ kind: 'tool', tool }), [])
+  const openAccount = useCallback((account?: Account) => setDialog({ kind: 'account', account }), [])
+  const openUsage = useCallback((event?: UsageEvent) => setDialog({ kind: 'usage', event }), [])
+  const openWorkspace = useCallback(
+    (workspaceItem?: Workspace) => setDialog({ kind: 'workspace', workspace: workspaceItem }),
+    [],
   )
+  const closeDialog = useCallback(() => setDialog(null), [])
 
-  const risky = rows.filter(
-    (r) => r.metrics.status === 'critical' || r.metrics.status === 'exhausted',
-  ).length
+  const deleteTool = useCallback((id: string) => {
+    setData((previous) => ({
+      ...previous,
+      tools: previous.tools.filter((tool) => tool.id !== id),
+      accounts: previous.accounts.map((account) =>
+        account.toolId === id ? { ...account, toolId: undefined } : account,
+      ),
+      events: previous.events.filter((event) => event.toolId !== id),
+    }))
+  }, [])
 
-  const avg = rows.length
-    ? rows.reduce((sum, r) => sum + r.metrics.percentUsed, 0) / rows.length
-    : 0
+  const toggleToolConnected = useCallback((id: string) => {
+    const now = new Date().toISOString()
+    setData((previous) => ({
+      ...previous,
+      tools: previous.tools.map((tool) =>
+        tool.id === id ? { ...tool, connected: !tool.connected, updatedAt: now } : tool,
+      ),
+    }))
+  }, [])
 
-  const themeLabel: Record<ThemeMode, string> = {
-    system: t.themeSystem,
-    light: t.themeLight,
-    dark: t.themeDark,
+  const deleteAccount = useCallback((id: string) => {
+    setData((previous) => ({
+      ...previous,
+      accounts: previous.accounts.filter((account) => account.id !== id),
+      events: previous.events.map((event) =>
+        event.accountId === id ? { ...event, accountId: undefined } : event,
+      ),
+    }))
+  }, [])
+
+  const deleteUsage = useCallback((id: string) => {
+    setData((previous) => ({
+      ...previous,
+      events: previous.events.filter((event) => event.id !== id),
+    }))
+  }, [])
+
+  const deleteWorkspace = useCallback((id: string) => {
+    setData((previous) => {
+      const target = previous.workspaces.find((item) => item.id === id)
+      if (!target || target.isDefault || previous.workspaces.length <= 1) return previous
+      if (
+        previous.tools.some((tool) => tool.workspaceId === id) ||
+        previous.accounts.some((account) => account.workspaceId === id)
+      ) {
+        return previous
+      }
+      return { ...previous, workspaces: previous.workspaces.filter((item) => item.id !== id) }
+    })
+  }, [])
+
+  const replaceData = useCallback((next: AppData) => {
+    setData(next)
+    setDialog(null)
+    const fallback = next.workspaces.find((item) => item.isDefault)?.id ?? next.workspaces[0]?.id
+    if (fallback) {
+      setActiveWorkspaceId(fallback)
+      saveActiveWorkspace(fallback)
+    }
+  }, [])
+
+  function saveTool(tool: Tool) {
+    setData((previous) => {
+      const exists = previous.tools.some((item) => item.id === tool.id)
+      return {
+        ...previous,
+        tools: exists
+          ? previous.tools.map((item) => (item.id === tool.id ? tool : item))
+          : [...previous.tools, tool],
+      }
+    })
+    setDialog(null)
+    notify(t.saved)
   }
 
-  const nav = [
-    { id: 'dashboard', label: t.dashboard || 'Dashboard', icon: '📊' },
-    { id: 'accounts', label: t.accounts || 'Accounts', icon: '🔑' },
-    { id: 'usage', label: t.usage || 'Usage', icon: '📈' },
-    { id: 'settings', label: t.settings || 'Settings', icon: '⚙️' },
-  ]
+  function saveAccount(account: Account) {
+    setData((previous) => {
+      const exists = previous.accounts.some((item) => item.id === account.id)
+      return {
+        ...previous,
+        accounts: exists
+          ? previous.accounts.map((item) => (item.id === account.id ? account : item))
+          : [...previous.accounts, account],
+      }
+    })
+    setDialog(null)
+    notify(t.saved)
+  }
+
+  function saveUsage(event: UsageEvent) {
+    setData((previous) => {
+      const exists = previous.events.some((item) => item.id === event.id)
+      return {
+        ...previous,
+        events: exists
+          ? previous.events.map((item) => (item.id === event.id ? event : item))
+          : [...previous.events, event],
+      }
+    })
+    setDialog(null)
+    notify(t.saved)
+  }
+
+  function saveWorkspace(next: Workspace) {
+    const exists = data.workspaces.some((item) => item.id === next.id)
+    setData((previous) => ({
+      ...previous,
+      workspaces: exists
+        ? previous.workspaces.map((item) =>
+            item.id === next.id ? { ...item, name: next.name } : item,
+          )
+        : [...previous.workspaces, next],
+    }))
+    if (!exists) setActiveWorkspaceId(next.id)
+    setDialog(null)
+    notify(t.saved)
+  }
+
+  const api: AppApi = {
+    data,
+    lang,
+    t,
+    workspace,
+    section,
+    theme,
+    defaultUnit,
+    notifications,
+    unreadNotifications,
+    navigate,
+    setLanguage,
+    setTheme,
+    setDefaultUnit,
+    setActiveWorkspace,
+    updateProfile,
+    notify,
+    openTool,
+    openAccount,
+    openUsage,
+    openWorkspace,
+    confirm: askConfirm,
+    deleteTool,
+    toggleToolConnected,
+    deleteAccount,
+    deleteUsage,
+    deleteWorkspace,
+    replaceData,
+    markNotificationsRead,
+  }
 
   return (
-    <div className="app">
-      <aside className="sidebar">
-        <div className="sidebar-brand">
-          <span className="logo">FM</span>
-          <span className="sidebar-title">{t.title}</span>
+    <AppContext.Provider value={api}>
+      <a className="skip-link" href="#main-content">
+        {t.skipToContent}
+      </a>
+
+      <div className="app">
+        <Sidebar mobileOpen={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
+        {mobileNavOpen ? (
+          <div className="nav-scrim" aria-hidden="true" onClick={() => setMobileNavOpen(false)} />
+        ) : null}
+
+        <div className="main">
+          <Topbar onOpenMenu={() => setMobileNavOpen(true)} />
+          <main className="page" id="main-content">
+            {section === 'dashboard' ? <Dashboard /> : null}
+            {section === 'tools' ? <ToolsPage /> : null}
+            {section === 'accounts' ? <AccountsPage /> : null}
+            {section === 'workspaces' ? <WorkspacesPage /> : null}
+            {section === 'usage' ? <UsagePage /> : null}
+            {section === 'activity' ? <ActivityPage /> : null}
+            {section === 'backup' ? <BackupPage /> : null}
+            {section === 'settings' ? <SettingsPage /> : null}
+          </main>
         </div>
-        <nav className="nav">
-          {nav.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`nav-item ${activeSection === item.id ? 'active' : ''}`}
-              onClick={() => setActiveSection(item.id)}
-            >
-              <span className="nav-icon">{item.icon}</span>
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
-      <main className="content">
-        <header className="content-header">
-          <div className="welcome">
-            <h1>{t.welcomeBack || 'Welcome back'} {rows.length ? 'Ario' : ''}</h1>
-            <p>{t.welcomeSub || 'Showing data for workspace “Main Workspace”'}</p>
-          </div>
-          <div className="top-actions">
-            <div className="seg" role="group" aria-label={t.language}>
-              <button
-                type="button"
-                className={lang === 'en' ? 'active' : ''}
-                aria-pressed={lang === 'en'}
-                onClick={() => setLang('en')}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                className={lang === 'fa' ? 'active' : ''}
-                aria-pressed={lang === 'fa'}
-                onClick={() => setLang('fa')}
-              >
-                FA
-              </button>
-            </div>
-            <div className="seg" role="group" aria-label={t.theme}>
-              {THEME_OPTIONS.map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  className={theme === mode ? 'active' : ''}
-                  aria-pressed={theme === mode}
-                  onClick={() => setTheme(mode)}
-                >
-                  {themeLabel[mode]}
-                </button>
-              ))}
-            </div>
-            <button type="button" className="btn-add" onClick={() => setAddOpen(true)}>
-              ✨ {t.addTool || 'Add tool'}
-            </button>
-            <button type="button" className="btn-add" onClick={() => setUsageOpen(true)}>
-              📝 {t.logUsage || 'Log usage'}
-            </button>
-          </div>
-        </header>
-
-        <section className="stats">
-          <StatCard
-            title={t.totalTools || 'Total tools'}
-            value={formatNumber(rows.length, lang)}
-            sub={`${rows.filter((r) => r.account.plan === 'Pay-as-you-go').length} ${t.connected || 'connected'} · ${rows.filter((r) => r.account.plan === 'Free').length} ${t.disconnected || 'disconnected'}`}
-            icon="🛠️"
-          />
-          <StatCard
-            title={t.accounts || 'Accounts'}
-            value={formatNumber(rows.length, lang)}
-            sub={`${risky} ${t.needAttention || 'need attention'}`}
-            icon="🔑"
-          />
-          <StatCard
-            title={t.avgUsage || 'Avg usage'}
-            value={formatPercent(avg, lang)}
-            sub={t.allSystems || 'All systems operational'}
-            icon="📈"
-          />
-          <StatCard
-            title={t.notifications || 'Notifications'}
-            value="4"
-            sub="unread"
-            icon="🔔"
-          />
-        </section>
-
-        <section className="grid-2">
-          <Panel title={t.usageChart || 'Usage · Last 14 days'} sub={t.usageChartSub || 'Total time spent in your tools per day'} grow>
-            <div className="chart-area">{t.noData || 'No usage recorded in this period'}</div>
-            <div className="chart-x-axis">
-              {['Nov 19', 'Nov 21', 'Nov 23', 'Nov 25', 'Nov 27', 'Nov 29', 'Dec 1'].map((d) => (
-                <span key={d}>{d}</span>
-              ))}
-            </div>
-          </Panel>
-
-          <Panel title={t.topTools || 'Top tools'} sub={t.topToolsSub || 'By time · Last 30 days'}>
-            <ol className="top-list">
-              {rows.slice(0, 3).map(({ account }) => (
-                <li key={account.id}>
-                  <span className="tool-name">{account.label}</span>
-                  <span className="tool-time">0s</span>
-                </li>
-              ))}
-            </ol>
-          </Panel>
-        </section>
-
-        <section className="grid-2">
-          <Panel title={t.quickAccess || 'Quick access'} sub={t.quickAccessSub || 'Pinned and most used tools'}>
-            <div className="quick-list">
-              {rows.map(({ account }) => (
-                <div key={account.id} className="quick-item">
-                  <span className="quick-avatar">{account.label.charAt(0)}</span>
-                  <div className="quick-info">
-                    <div className="quick-name">{account.label}</div>
-                    <div className="quick-meta">{account.unit === 'usd' ? '$ Pay-as-you-go' : 'Free plan'}</div>
-                  </div>
-                  <button type="button" className="btn-launch">▶ {t.launch || 'Launch'}</button>
-                </div>
-              ))}
-            </div>
-          </Panel>
-
-          <Panel title={t.toolsByCategory || 'Tools by category'}>
-            <div className="donut-wrap">
-              <div className="donut">
-                <svg className="donut-ring" viewBox="0 0 40 40">
-                  <circle cx="20" cy="20" r="16" stroke="var(--border)" strokeWidth="8" fill="none" />
-                  <circle cx="20" cy="20" r="16" stroke="var(--accent)" strokeWidth="8" fill="none" strokeDasharray="50 100" />
-                </svg>
-                <div className="donut-center">{rows.length}</div>
-              </div>
-              <ul className="donut-legend">
-                <li>
-                  <span className="dot dot-ai" /> {t.aiAssistant || 'AI Assistant'} <span>1</span>
-                </li>
-                <li>
-                  <span className="dot dot-dev" /> {t.developerTool || 'Developer tool'} <span>1</span>
-                </li>
-                <li>
-                  <span className="dot dot-idle" /> {t.idle || 'Idle'} <span>1</span>
-                </li>
-              </ul>
-            </div>
-          </Panel>
-        </section>
-
-        <section className="full-width">
-          <Panel title={t.recentActivity || 'Recent activity'} sub={t.recentActivitySub || 'Latest activity across your tools'}>
-            <ul className="activity-list">
-              {[
-                { time: '3h ago', text: `${t.sessionStarted || 'Session started'} · Lm Arena`, type: 'usage' },
-                { time: '3h ago', text: `${t.toolCreated || 'Tool created'} · Lm Arena`, type: 'tool' },
-                { time: '5h ago', text: `${t.accountAdded || 'Account added'} · DeepSeek`, type: 'account' },
-              ].map((e) => (
-                <li key={e.time} className={`activity-item activity-${e.type}`}>
-                  <span className="activity-time">{e.time}</span>
-                  {e.text}
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        </section>
-
-        <footer className="footer">
-          <p>{t.footerNote || 'Data is stored only in this browser (localStorage).'}</p>
-          <span className="footer-version">{APP_VERSION}</span>
-          <button type="button" onClick={() => { clearData(); setData(loadData()) }}>
-            {t.resetDemo || 'Reset demo data'}
-          </button>
-        </footer>
-
-        <AddAccountDialog
-          open={addOpen}
-          onClose={() => setAddOpen(false)}
-          onSave={(acc) => setData({ ...data, accounts: [...data.accounts, acc] })}
-        />
-        <UsageEntryDialog
-          open={usageOpen}
-          accounts={data.accounts}
-          onClose={() => setUsageOpen(false)}
-          onSave={(evt) => setData({ ...data, events: [...data.events, evt] })}
-        />
-      </main>
-    </div>
-  )
-}
-
-function StatCard(props: { title: string; value: string; sub: string; icon: string }) {
-  return (
-    <div className="stat-card">
-      <div className="stat-header">
-        <span className="stat-title">{props.title}</span>
-        <span className="stat-badge">{props.icon}</span>
       </div>
-      <div className="stat-value">{props.value}</div>
-      <div className="stat-sub">{props.sub}</div>
-    </div>
-  )
-}
 
-function Panel(props: { title: string; sub?: string; grow?: boolean; children: React.ReactNode }) {
-  return (
-    <div className={`panel ${props.grow ? 'panel-grow' : ''}`}>
-      <div className="panel-header">
-        <div>
-          <div className="panel-title">{props.title}</div>
-          {props.sub ? <div className="panel-sub">{props.sub}</div> : null}
-        </div>
-        <span className="panel-badge">Details ↗</span>
-      </div>
-      <div className="panel-body">{props.children}</div>
-    </div>
+      {dialog?.kind === 'tool' ? (
+        <ToolDialog tool={dialog.tool} onClose={closeDialog} onSave={saveTool} />
+      ) : null}
+      {dialog?.kind === 'account' ? (
+        <AccountDialog account={dialog.account} onClose={closeDialog} onSave={saveAccount} />
+      ) : null}
+      {dialog?.kind === 'usage' ? (
+        <UsageDialog event={dialog.event} onClose={closeDialog} onSave={saveUsage} />
+      ) : null}
+      {dialog?.kind === 'workspace' ? (
+        <WorkspaceDialog
+          workspace={dialog.workspace}
+          onClose={closeDialog}
+          onSave={saveWorkspace}
+        />
+      ) : null}
+
+      {confirmState ? (
+        <ConfirmDialog
+          {...confirmState}
+          onCancel={() => setConfirmState(null)}
+          onConfirm={() => {
+            const action = confirmState.onConfirm
+            setConfirmState(null)
+            action()
+          }}
+        />
+      ) : null}
+
+      <Toasts items={toasts} />
+    </AppContext.Provider>
   )
 }
