@@ -19,6 +19,7 @@ All notable changes to Flex Manager are documented here.
 - Accessible dialogs (focus trap, Esc, scroll lock, focus restore), skip link and reduced-motion support.
 - Unit tests (Vitest) for quota, usage colors, dictionaries and data migration.
 - Playwright end-to-end suite for CRUD, filters, downloads, backup, settings, notifications, persistence and responsive layouts.
+- Live deployment smoke test (`npm run smoke:live`) and responsive breakpoint audit (`npm run audit:responsive`).
 - SPA fallback (`404.html`) for direct URL loading on GitHub Pages.
 
 ### Changed

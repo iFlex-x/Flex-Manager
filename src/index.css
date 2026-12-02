@@ -2677,7 +2677,7 @@ svg {
    Adaptive layout
    -------------------------------------------------------------------------- */
 
-@media (max-width: 1180px) and (min-width: 901px) {
+@media (max-width: 1180px) and (min-width: 721px) {
   .app {
     --sidebar-w: 76px;
   }
@@ -2708,7 +2708,7 @@ svg {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 720px) {
   .app {
     display: block;
   }

@@ -10,6 +10,8 @@
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "smoke:live": "node scripts/smoke-live.mjs",
+    "audit:responsive": "node scripts/responsive-audit.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

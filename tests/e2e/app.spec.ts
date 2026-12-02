@@ -202,22 +202,52 @@ test('deep links and reload open the requested section', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Usage', exact: true })).toBeVisible()
 })
 
-test('responsive: no horizontal overflow and tables become cards', async ({ page }) => {
+test('responsive: mobile drawer, tablet rail, desktop sidebar without overflow', async ({
+  page,
+}) => {
+  const menuButton = page.getByRole('button', { name: 'Open menu' })
+  const overflow = () =>
+    page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+
   await page.setViewportSize({ width: 375, height: 812 })
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
-  await page.getByRole('button', { name: 'Open menu' }).click()
+  await expect(menuButton).toBeVisible()
+  await menuButton.click()
   await expect(page.locator('.sidebar')).toHaveClass(/is-open/)
   await page.getByRole('link', { name: 'Accounts', exact: true }).click()
   await expect(page.locator('.data-table')).toBeVisible()
   await expect(page.locator('.data-table thead')).toBeHidden()
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-  expect(overflow).toBeLessThanOrEqual(2)
+  expect(await overflow()).toBeLessThanOrEqual(2)
 
-  await page.setViewportSize({ width: 900, height: 812 })
+  await page.setViewportSize({ width: 820, height: 812 })
   await page.reload()
-  const tabletOverflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  )
-  expect(tabletOverflow).toBeLessThanOrEqual(2)
+  await expect(menuButton).toBeHidden()
+  await expect(page.locator('.sidebar')).toBeVisible()
+  const tabletRail = await page
+    .locator('.app')
+    .evaluate((element) => getComputedStyle(element).getPropertyValue('--sidebar-w').trim())
+  expect(tabletRail).toBe('76px')
+  expect(await overflow()).toBeLessThanOrEqual(2)
+
+  await page.evaluate(() => window.localStorage.setItem('flex-manager:lang', 'fa'))
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await expect(page.locator('.menu-btn')).toBeHidden()
+  expect(await overflow()).toBeLessThanOrEqual(2)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.reload()
+  await expect(page.locator('.menu-btn')).toBeVisible()
+  await page.locator('.menu-btn').click()
+  await expect(page.locator('.sidebar')).toHaveClass(/is-open/)
+  expect(await overflow()).toBeLessThanOrEqual(2)
+
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.reload()
+  await expect(page.locator('.menu-btn')).toBeHidden()
+  const desktopSidebar = await page
+    .locator('.app')
+    .evaluate((element) => getComputedStyle(element).getPropertyValue('--sidebar-w').trim())
+  expect(desktopSidebar).toBe('210px')
+  expect(await overflow()).toBeLessThanOrEqual(2)
 })
