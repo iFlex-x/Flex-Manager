@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
 async function seed(page: Page) {
@@ -102,6 +103,70 @@ test('account and usage flows update dashboard totals', async ({ page }) => {
   await page.getByRole('link', { name: 'Dashboard', exact: true }).click()
   await expect(page.locator('.stat-card', { hasText: 'Usage · 7 days' })).toContainText('35m')
   await expect(page.locator('.stat-card', { hasText: 'Sessions recorded' })).toContainText('3')
+})
+
+test('API key vault tests, persists, backs up and removes a key', async ({ page }) => {
+  const validKey = 'good-mistral-key-1234'
+  await page.route('https://api.mistral.ai/v1/models', async (route) => {
+    const auth = route.request().headers()['authorization']
+    await route.fulfill({
+      status: auth === `Bearer ${validKey}` ? 200 : 401,
+      contentType: 'application/json',
+      body: '{}',
+    })
+  })
+
+  await page.getByRole('link', { name: 'Accounts', exact: true }).click()
+  await page.getByRole('button', { name: 'API keys', exact: true }).click()
+
+  await expect(
+    page.getByText('Connect your AI providers with keys that stay in this browser'),
+  ).toBeVisible()
+  await expect(page.getByText('Keys stay in this browser')).toBeVisible()
+  await expect(page.locator('.api-card')).toHaveCount(12)
+
+  const card = page.locator('[data-api-provider="mistral"]')
+  await expect(card).toContainText('Free tier')
+  await card.getByLabel('API key').fill('bad-key')
+  await card.getByRole('button', { name: 'Test connection' }).click()
+  await expect(card.locator('.status-pill')).toHaveText('Key rejected')
+  await expect(card.locator('.api-error')).toContainText('rejected this key')
+
+  await card.getByLabel('API key').fill(validKey)
+  await card.getByRole('button', { name: 'Test connection' }).click()
+  await expect(card.locator('.status-pill')).toHaveText('Connected')
+  await expect(page.locator('.toast', { hasText: 'Mistral — Connected' })).toBeVisible()
+
+  await page.reload()
+  await page.getByRole('button', { name: 'API keys', exact: true }).click()
+  const persisted = page.locator('[data-api-provider="mistral"]')
+  await expect(persisted.getByLabel('API key')).toHaveValue(validKey)
+  await expect(persisted.locator('.status-pill')).toHaveText('Connected')
+  await expect(persisted.locator('.api-masked')).toHaveText('••••••••1234')
+
+  await page.getByRole('link', { name: 'Backup & Restore', exact: true }).click()
+  const safeDownloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export JSON', exact: true }).click()
+  const safeDownload = await safeDownloadPromise
+  const safePath = await safeDownload.path()
+  expect(safePath).not.toBeNull()
+  expect(readFileSync(safePath!, 'utf8')).not.toContain(validKey)
+
+  await page.getByLabel('Include API keys in export').check()
+  const fullDownloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export JSON', exact: true }).click()
+  const fullDownload = await fullDownloadPromise
+  const fullPath = await fullDownload.path()
+  expect(fullPath).not.toBeNull()
+  expect(readFileSync(fullPath!, 'utf8')).toContain(validKey)
+
+  await page.getByRole('link', { name: 'Accounts', exact: true }).click()
+  await page.getByRole('button', { name: 'API keys', exact: true }).click()
+  const removeCard = page.locator('[data-api-provider="mistral"]')
+  await removeCard.getByRole('button', { name: 'Remove key Mistral' }).click()
+  await page.getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(removeCard.getByLabel('API key')).toHaveValue('')
+  await expect(removeCard.locator('.status-pill')).toHaveText('Not tested')
 })
 
 test('notifications mark all read', async ({ page }) => {
@@ -217,6 +282,10 @@ test('responsive: mobile drawer, tablet rail, desktop sidebar without overflow',
   await page.getByRole('link', { name: 'Accounts', exact: true }).click()
   await expect(page.locator('.data-table')).toBeVisible()
   await expect(page.locator('.data-table thead')).toBeHidden()
+  expect(await overflow()).toBeLessThanOrEqual(2)
+
+  await page.getByRole('button', { name: 'API keys', exact: true }).click()
+  await expect(page.locator('.api-card').first()).toBeVisible()
   expect(await overflow()).toBeLessThanOrEqual(2)
 
   await page.setViewportSize({ width: 820, height: 812 })

@@ -13,6 +13,11 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'balance',
     docsUrl: 'https://api-docs.deepseek.com/api/get-user-balance',
     website: 'https://platform.deepseek.com',
+    api: {
+      keyUrl: 'https://platform.deepseek.com/api_keys',
+      testUrl: 'https://api.deepseek.com/models',
+      freeTier: 'trialCredits',
+    },
   },
   {
     id: 'openai',
@@ -73,6 +78,11 @@ export const PROVIDERS: ProviderDef[] = [
     defaultUnit: 'tokens',
     defaultLimitKind: 'monthly',
     website: 'https://console.mistral.ai',
+    api: {
+      keyUrl: 'https://console.mistral.ai/api-keys',
+      testUrl: 'https://api.mistral.ai/v1/models',
+      freeTier: 'freeTier',
+    },
   },
   {
     id: 'openrouter',
@@ -95,6 +105,157 @@ export const PROVIDERS: ProviderDef[] = [
     website: 'https://console.groq.com',
   },
   {
+    id: 'huggingface',
+    name: 'Hugging Face',
+    short: 'HF',
+    color: '#ffcc4d',
+    supportsApi: true,
+    defaultUnit: 'usd',
+    defaultLimitKind: 'monthly',
+    website: 'https://huggingface.co',
+    api: {
+      keyUrl: 'https://huggingface.co/settings/tokens',
+      testUrl: 'https://huggingface.co/api/whoami-v2',
+      freeTier: 'monthlyCredits',
+    },
+  },
+  {
+    id: 'qwen',
+    name: 'Qwen',
+    short: 'QW',
+    color: '#6366f1',
+    supportsApi: true,
+    defaultUnit: 'tokens',
+    defaultLimitKind: 'monthly',
+    website: 'https://modelstudio.console.alibabacloud.com',
+    docsUrl: 'https://www.alibabacloud.com/help/en/model-studio/get-api-key',
+    api: {
+      keyUrl: 'https://modelstudio.console.alibabacloud.com/',
+      testUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/models',
+      freeTier: 'freeTokens',
+    },
+  },
+  {
+    id: 'zhipu',
+    name: 'Zhipu AI',
+    short: 'ZP',
+    color: '#3b82f6',
+    supportsApi: true,
+    defaultUnit: 'tokens',
+    defaultLimitKind: 'monthly',
+    website: 'https://open.bigmodel.cn',
+    api: {
+      keyUrl: 'https://open.bigmodel.cn/usercenter/apikeys',
+      testUrl: 'https://open.bigmodel.cn/api/paas/v4/models',
+      freeTier: 'freeModels',
+    },
+  },
+  {
+    id: 'deepinfra',
+    name: 'DeepInfra',
+    short: 'DI',
+    color: '#38bdf8',
+    supportsApi: true,
+    defaultUnit: 'usd',
+    defaultLimitKind: 'balance',
+    website: 'https://deepinfra.com',
+    api: {
+      keyUrl: 'https://deepinfra.com/dashboard/api_keys',
+      testUrl: 'https://api.deepinfra.com/v1/openai/models',
+      freeTier: 'trialCredits',
+    },
+  },
+  {
+    id: 'novita',
+    name: 'Novita AI',
+    short: 'NV',
+    color: '#22c55e',
+    supportsApi: true,
+    defaultUnit: 'usd',
+    defaultLimitKind: 'balance',
+    website: 'https://novita.ai',
+    api: {
+      keyUrl: 'https://novita.ai/settings/key-management',
+      testUrl: 'https://api.novita.ai/v3/user',
+      freeTier: 'trialCredits',
+    },
+  },
+  {
+    id: 'siliconflow',
+    name: 'SiliconFlow',
+    short: 'SF',
+    color: '#a855f7',
+    supportsApi: true,
+    defaultUnit: 'credits',
+    defaultLimitKind: 'balance',
+    website: 'https://siliconflow.cn',
+    api: {
+      keyUrl: 'https://cloud.siliconflow.cn/account/ak',
+      testUrl: 'https://api.siliconflow.cn/v1/models',
+      freeTier: 'freeModels',
+    },
+  },
+  {
+    id: 'minimax',
+    name: 'MiniMax',
+    short: 'MM',
+    color: '#fb7185',
+    supportsApi: true,
+    defaultUnit: 'tokens',
+    defaultLimitKind: 'monthly',
+    website: 'https://platform.minimax.io',
+    api: {
+      keyUrl: 'https://platform.minimax.io/console/keys',
+      testUrl: 'https://api.minimax.io/v1/models',
+      freeTier: 'trialCredits',
+    },
+  },
+  {
+    id: 'nebius',
+    name: 'Nebius',
+    short: 'NB',
+    color: '#60a5fa',
+    supportsApi: true,
+    defaultUnit: 'usd',
+    defaultLimitKind: 'balance',
+    website: 'https://tokenfactory.nebius.com',
+    api: {
+      keyUrl: 'https://tokenfactory.nebius.com/settings/api-keys',
+      testUrl: 'https://api.studio.nebius.ai/v1/models',
+      freeTier: 'trialCredits',
+    },
+  },
+  {
+    id: 'stepfun',
+    name: 'StepFun',
+    short: 'ST',
+    color: '#14b8a6',
+    supportsApi: true,
+    defaultUnit: 'tokens',
+    defaultLimitKind: 'monthly',
+    website: 'https://platform.stepfun.com',
+    api: {
+      keyUrl: 'https://platform.stepfun.com/interface-key',
+      testUrl: 'https://api.stepfun.com/v1/models',
+      freeTier: 'trialCredits',
+    },
+  },
+  {
+    id: 'baichuan',
+    name: 'Baichuan',
+    short: 'BC',
+    color: '#f97316',
+    supportsApi: true,
+    defaultUnit: 'tokens',
+    defaultLimitKind: 'monthly',
+    website: 'https://platform.baichuan-ai.com',
+    api: {
+      keyUrl: 'https://platform.baichuan-ai.com/console/apikey',
+      testUrl: 'https://api.baichuan-ai.com/v1/models',
+      freeTier: 'freeTokens',
+    },
+  },
+  {
     id: 'custom',
     name: 'Other',
     short: '?',
@@ -104,6 +265,28 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'monthly',
   },
 ]
+
+/** ترتیب نمایش در گنجینه‌ی کلیدهای API */
+export const API_PROVIDER_IDS = [
+  'mistral',
+  'huggingface',
+  'qwen',
+  'zhipu',
+  'deepseek',
+  'siliconflow',
+  'deepinfra',
+  'novita',
+  'minimax',
+  'nebius',
+  'stepfun',
+  'baichuan',
+] as const
+
+export function apiProviders(): ProviderDef[] {
+  return API_PROVIDER_IDS.map((id) => PROVIDERS.find((provider) => provider.id === id)).filter(
+    (provider): provider is ProviderDef => Boolean(provider?.api),
+  )
+}
 
 export function getProvider(id: string): ProviderDef {
   return PROVIDERS.find((p) => p.id === id) ?? PROVIDERS[PROVIDERS.length - 1]

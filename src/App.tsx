@@ -19,7 +19,18 @@ import {
   type ThemeMode,
 } from './platform/preferences'
 import { notificationsFor } from './core/derive'
-import type { Account, AppData, Profile, QuotaUnit, Tool, UsageEvent, Workspace } from './core/types'
+import { testProviderKey, type ApiTestResult } from './core/apiConnection'
+import { getProvider } from './core/providers'
+import type {
+  Account,
+  ApiConnection,
+  AppData,
+  Profile,
+  QuotaUnit,
+  Tool,
+  UsageEvent,
+  Workspace,
+} from './core/types'
 import { getDict, type Lang } from './i18n/translations'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
@@ -43,6 +54,20 @@ type DialogState =
   | { kind: 'account'; account?: Account }
   | { kind: 'usage'; event?: UsageEvent }
   | { kind: 'workspace'; workspace?: Workspace }
+
+function upsertApiConnection(data: AppData, next: ApiConnection): AppData {
+  const exists = data.apiConnections.some(
+    (connection) => connection.providerId === next.providerId,
+  )
+  return {
+    ...data,
+    apiConnections: exists
+      ? data.apiConnections.map((connection) =>
+          connection.providerId === next.providerId ? next : connection,
+        )
+      : [...data.apiConnections, next],
+  }
+}
 
 export default function App() {
   const [data, setData] = useState<AppData>(() => loadData())
@@ -253,6 +278,45 @@ export default function App() {
     }
   }, [])
 
+  const testApiConnection = useCallback(
+    async (providerId: string, key: string): Promise<ApiTestResult> => {
+      const trimmed = key.trim()
+      if (!trimmed) {
+        return { status: 'error', error: 'missing', checkedAt: new Date().toISOString() }
+      }
+
+      setData((previous) =>
+        upsertApiConnection(previous, {
+          providerId,
+          key: trimmed,
+          status: 'untested',
+        }),
+      )
+
+      const result = await testProviderKey(getProvider(providerId), trimmed)
+      setData((previous) =>
+        upsertApiConnection(previous, {
+          providerId,
+          key: trimmed,
+          status: result.status,
+          lastCheckedAt: result.checkedAt,
+          lastError: result.error,
+        }),
+      )
+      return result
+    },
+    [],
+  )
+
+  const removeApiConnection = useCallback((providerId: string) => {
+    setData((previous) => ({
+      ...previous,
+      apiConnections: previous.apiConnections.filter(
+        (connection) => connection.providerId !== providerId,
+      ),
+    }))
+  }, [])
+
   function saveTool(tool: Tool) {
     setData((previous) => {
       const exists = previous.tools.some((item) => item.id === tool.id)
@@ -338,6 +402,8 @@ export default function App() {
     deleteUsage,
     deleteWorkspace,
     replaceData,
+    testApiConnection,
+    removeApiConnection,
     markNotificationsRead,
   }
 

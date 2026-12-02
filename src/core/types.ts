@@ -8,6 +8,18 @@ export type AccountStatus = 'ok' | 'warning' | 'critical' | 'exhausted' | 'unkno
 
 export type ToolCategory = 'assistant' | 'developer' | 'idle'
 
+/** سطح رایگان اعلام‌شده توسط سرویس‌دهنده */
+export type FreeTierKind = 'freeTier' | 'trialCredits' | 'monthlyCredits' | 'freeModels' | 'freeTokens'
+
+/** اطلاعات لازم برای اتصال مستقیم مرورگر به API سرویس‌دهنده */
+export interface ProviderApiDef {
+  /** صفحه‌ی رسمی ساخت/مدیریت کلید API */
+  keyUrl: string
+  /** endpoint سبک برای اعتبارسنجی کلید با درخواست واقعی */
+  testUrl: string
+  freeTier: FreeTierKind
+}
+
 /** تعریف یک سرویس/پلتفرم هوش مصنوعی (نام برندها ترجمه نمی‌شود) */
 export interface ProviderDef {
   id: string
@@ -19,6 +31,29 @@ export interface ProviderDef {
   defaultLimitKind: LimitKind
   docsUrl?: string
   website?: string
+  api?: ProviderApiDef
+}
+
+/** وضعیت آخرین تست اتصال یک کلید API */
+export type ApiStatus = 'untested' | 'connected' | 'invalid' | 'error'
+
+/** نوع خطای تست اتصال — برای ترجمه در UI ذخیره می‌شود */
+export type ApiErrorKind =
+  | 'missing'
+  | 'invalid'
+  | 'rateLimit'
+  | 'http'
+  | 'network'
+  | 'timeout'
+  | 'unknown'
+
+/** کلید API یک سرویس‌دهنده که فقط در همین مرورگر ذخیره می‌شود */
+export interface ApiConnection {
+  providerId: string
+  key: string
+  status: ApiStatus
+  lastCheckedAt?: string
+  lastError?: ApiErrorKind
 }
 
 /** فضای کاری: ابزارها و اکانت‌ها داخل یک workspace قرار می‌گیرند */
@@ -92,6 +127,8 @@ export interface AppData {
   events: UsageEvent[]
   /** شناسه‌های اعلان‌هایی که کاربر «خوانده‌شده» علامت زده است */
   dismissedNotifications: string[]
+  /** کلیدهای API ذخیره‌شده در همین مرورگر (بدون رمزنگاری) */
+  apiConnections: ApiConnection[]
 }
 
 /** خروجی محاسباتی نمایش یک اکانت */

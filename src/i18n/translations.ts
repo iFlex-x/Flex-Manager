@@ -185,6 +185,49 @@ export interface Dict {
   invalidNumbers: string
   usedExceedsTotal: string
 
+  /* api keys */
+  apiKeysTab: string
+  apiVaultSubtitle: string
+  apiKey: string
+  apiKeyPlaceholder: string
+  apiKeyHint: string
+  showKey: string
+  hideKey: string
+  testConnection: string
+  testingConnection: string
+  apiConnected: string
+  apiInvalid: string
+  apiError: string
+  apiUntested: string
+  apiLastChecked: string
+  apiNeverTested: string
+  getApiKey: string
+  removeApiKey: string
+  apiKeyRemoved: string
+  apiKeyRequired: string
+  apiSecurityTitle: string
+  apiSecurityBody: string
+  apiDirectNote: string
+  apiTestInvalid: string
+  apiTestRateLimit: string
+  apiTestHttp: string
+  apiTestNetwork: string
+  apiTestTimeout: string
+  apiTestMissing: string
+  freeTier: string
+  freeTierFree: string
+  freeTierTrial: string
+  freeTierMonthly: string
+  freeTierModels: string
+  freeTierTokens: string
+  providersConfigured: string
+  providersConnected: string
+  freeTierNote: string
+  includeApiKeys: string
+  includeApiKeysHint: string
+  apiKeysExcluded: string
+  apiKeysIncluded: string
+
   /* workspaces page */
   workspacesTitle: string
   workspacesSubtitle: string
@@ -483,6 +526,50 @@ export const DICTS: Record<Lang, Dict> = {
     labelRequired: 'Label is required',
     invalidNumbers: 'Please enter valid numbers',
     usedExceedsTotal: 'Used cannot exceed the total',
+
+    apiKeysTab: 'API keys',
+    apiVaultSubtitle: 'Connect your AI providers with keys that stay in this browser',
+    apiKey: 'API key',
+    apiKeyPlaceholder: 'Paste your API key',
+    apiKeyHint: 'Stored only in this browser — sent nowhere except the provider.',
+    showKey: 'Show key',
+    hideKey: 'Hide key',
+    testConnection: 'Test connection',
+    testingConnection: 'Testing…',
+    apiConnected: 'Connected',
+    apiInvalid: 'Key rejected',
+    apiError: 'Connection error',
+    apiUntested: 'Not tested',
+    apiLastChecked: 'Checked {time}',
+    apiNeverTested: 'Never tested',
+    getApiKey: 'Get API key',
+    removeApiKey: 'Remove key',
+    apiKeyRemoved: 'API key removed',
+    apiKeyRequired: 'Enter an API key first',
+    apiSecurityTitle: 'Keys stay in this browser',
+    apiSecurityBody:
+      'API keys are stored in localStorage without encryption. Anyone with access to this browser or device can read them. Avoid shared computers and use limited-scope keys.',
+    apiDirectNote:
+      'Connection tests go directly from your browser to the provider. There is no server or third-party proxy.',
+    apiTestInvalid: 'The provider rejected this key. Check that it is complete and active.',
+    apiTestRateLimit: 'The provider rate-limited the check. Try again in a minute.',
+    apiTestHttp: 'The provider returned an unexpected HTTP error.',
+    apiTestNetwork: 'Network or CORS error. Check your connection and try again.',
+    apiTestTimeout: 'The request timed out. Try again.',
+    apiTestMissing: 'Enter an API key first.',
+    freeTier: 'Free access',
+    freeTierFree: 'Free tier',
+    freeTierTrial: 'Trial credits',
+    freeTierMonthly: 'Monthly free credits',
+    freeTierModels: 'Free models',
+    freeTierTokens: 'Free starter tokens',
+    providersConfigured: '{count} of {total} configured',
+    providersConnected: '{count} connected',
+    freeTierNote: 'Free-tier details are set by each provider and can change.',
+    includeApiKeys: 'Include API keys in export',
+    includeApiKeysHint: 'Excluded by default. Enable only if you need keys restored.',
+    apiKeysExcluded: 'Saved API keys are excluded from this backup.',
+    apiKeysIncluded: 'This backup includes API keys in plain text. Keep the file private.',
 
     workspacesTitle: 'Workspaces',
     workspacesSubtitle: 'Organize tools and accounts by context',
@@ -795,6 +882,51 @@ export const DICTS: Record<Lang, Dict> = {
     labelRequired: 'برچسب الزامی است',
     invalidNumbers: 'اعداد معتبر وارد کنید',
     usedExceedsTotal: 'مقدار مصرف نمی‌تواند از سقف بیشتر باشد',
+
+    apiKeysTab: 'کلیدهای API',
+    apiVaultSubtitle: 'اتصال سرویس‌های هوش مصنوعی با کلیدهایی که در همین مرورگر می‌مانند',
+    apiKey: 'کلید API',
+    apiKeyPlaceholder: 'کلید API خود را بچسبانید',
+    apiKeyHint: 'فقط در این مرورگر ذخیره می‌شود — به‌جز خود سرویس‌دهنده به جایی ارسال نمی‌شود.',
+    showKey: 'نمایش کلید',
+    hideKey: 'پنهان کردن کلید',
+    testConnection: 'تست اتصال',
+    testingConnection: 'در حال تست…',
+    apiConnected: 'متصل شد',
+    apiInvalid: 'کلید رد شد',
+    apiError: 'خطای اتصال',
+    apiUntested: 'تست‌نشده',
+    apiLastChecked: 'بررسی‌شده در {time}',
+    apiNeverTested: 'هنوز تست نشده',
+    getApiKey: 'دریافت کلید API',
+    removeApiKey: 'حذف کلید',
+    apiKeyRemoved: 'کلید API حذف شد',
+    apiKeyRequired: 'ابتدا کلید API را وارد کنید',
+    apiSecurityTitle: 'کلیدها در همین مرورگر می‌مانند',
+    apiSecurityBody:
+      'کلیدهای API در localStorage و بدون رمزنگاری ذخیره می‌شوند. هر کسی که به این مرورگر یا دستگاه دسترسی داشته باشد می‌تواند آن‌ها را بخواند. از رایانه مشترک استفاده نکنید و کلیدهای کم‌دسترسی بسازید.',
+    apiDirectNote:
+      'تست اتصال مستقیماً از مرورگر شما به سرویس‌دهنده ارسال می‌شود؛ هیچ سرور یا واسطه‌ی شخص ثالثی وجود ندارد.',
+    apiTestInvalid: 'سرویس‌دهنده این کلید را رد کرد. کامل و فعال بودن آن را بررسی کنید.',
+    apiTestRateLimit: 'سرویس‌دهنده تعداد درخواست‌ها را محدود کرده است. یک دقیقه بعد دوباره تلاش کنید.',
+    apiTestHttp: 'سرویس‌دهنده خطای HTTP غیرمنتظره برگرداند.',
+    apiTestNetwork: 'خطای شبکه یا CORS. اتصال اینترنت را بررسی و دوباره تلاش کنید.',
+    apiTestTimeout: 'زمان درخواست به پایان رسید. دوباره تلاش کنید.',
+    apiTestMissing: 'ابتدا کلید API را وارد کنید.',
+    freeTier: 'دسترسی رایگان',
+    freeTierFree: 'سطح رایگان',
+    freeTierTrial: 'اعتبار آزمایشی',
+    freeTierMonthly: 'اعتبار رایگان ماهانه',
+    freeTierModels: 'مدل‌های رایگان',
+    freeTierTokens: 'توکن رایگان شروع',
+    providersConfigured: '{count} از {total} تنظیم‌شده',
+    providersConnected: '{count} متصل',
+    freeTierNote: 'جزئیات سطح رایگان را هر سرویس‌دهنده تعیین می‌کند و ممکن است تغییر کند.',
+    includeApiKeys: 'قرار دادن کلیدهای API در خروجی',
+    includeApiKeysHint: 'به‌طور پیش‌فرض حذف می‌شوند. فقط اگر به بازیابی کلیدها نیاز دارید فعال کنید.',
+    apiKeysExcluded: 'کلیدهای API ذخیره‌شده در این پشتیبان قرار ندارند.',
+    apiKeysIncluded:
+      'این پشتیبان شامل کلیدهای API به‌صورت متن ساده است. فایل را محرمانه نگه دارید.',
 
     workspacesTitle: 'فضاهای کاری',
     workspacesSubtitle: 'ابزارها و اکانت‌ها را بر اساس زمینه دسته‌بندی کنید',

@@ -1,4 +1,4 @@
-import { useRef, type ChangeEvent } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import {
   Database,
   Download,
@@ -27,12 +27,13 @@ function formatBytes(bytes: number, lang: 'en' | 'fa'): string {
 export default function BackupPage() {
   const { data, t, lang, replaceData, confirm, notify } = useApp()
   const fileRef = useRef<HTMLInputElement>(null)
+  const [includeApiKeys, setIncludeApiKeys] = useState(false)
   const bytes = new Blob([JSON.stringify(data)]).size
 
   function doExport() {
     downloadFile(
       `flex-manager-backup-${new Date().toISOString().slice(0, 10)}.json`,
-      exportData(data),
+      exportData(data, { includeApiKeys }),
       'application/json',
     )
     notify(t.exported)
@@ -129,6 +130,20 @@ export default function BackupPage() {
                 <Download size={15} aria-hidden="true" />
                 {t.exportJson}
               </button>
+            </div>
+
+            <div className="backup-option">
+              <label className="check-row">
+                <input
+                  type="checkbox"
+                  checked={includeApiKeys}
+                  onChange={(event) => setIncludeApiKeys(event.target.checked)}
+                />
+                <span>{t.includeApiKeys}</span>
+              </label>
+              <p className={`backup-key-warning${includeApiKeys ? ' is-danger' : ''}`}>
+                {includeApiKeys ? t.apiKeysIncluded : t.apiKeysExcluded} {t.includeApiKeysHint}
+              </p>
             </div>
 
             <div className="backup-action">

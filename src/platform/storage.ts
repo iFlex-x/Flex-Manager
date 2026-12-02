@@ -1,4 +1,13 @@
-import type { Account, AppData, Tool, UsageEvent, Workspace } from '../core/types'
+import type {
+  Account,
+  ApiConnection,
+  ApiErrorKind,
+  ApiStatus,
+  AppData,
+  Tool,
+  UsageEvent,
+  Workspace,
+} from '../core/types'
 import { seedData } from '../data/seed'
 
 const KEY = 'flex-manager:data:v2'
@@ -94,7 +103,51 @@ function migrateV1(raw: Record<string, unknown>): AppData | null {
     accounts,
     events,
     dismissedNotifications: [],
+    apiConnections: [],
   }
+}
+
+const API_STATUSES: ApiStatus[] = ['untested', 'connected', 'invalid', 'error']
+const API_ERRORS: ApiErrorKind[] = [
+  'missing',
+  'invalid',
+  'rateLimit',
+  'http',
+  'network',
+  'timeout',
+  'unknown',
+]
+
+function normalizeApiConnections(input: unknown): ApiConnection[] {
+  if (!Array.isArray(input)) return []
+  const seen = new Set<string>()
+  const connections: ApiConnection[] = []
+
+  input.filter(isRecord).forEach((item) => {
+    const providerId = str(item.providerId)
+    const key = str(item.key).trim()
+    if (!providerId || !key || seen.has(providerId)) return
+    seen.add(providerId)
+
+    const rawStatus = str(item.status)
+    const status: ApiStatus = API_STATUSES.includes(rawStatus as ApiStatus)
+      ? (rawStatus as ApiStatus)
+      : 'untested'
+    const rawError = str(item.lastError)
+    const lastError = API_ERRORS.includes(rawError as ApiErrorKind)
+      ? (rawError as ApiErrorKind)
+      : undefined
+
+    connections.push({
+      providerId,
+      key,
+      status,
+      lastCheckedAt: str(item.lastCheckedAt) || undefined,
+      lastError: status === 'connected' ? undefined : lastError,
+    })
+  })
+
+  return connections
 }
 
 export function normalizeAppData(input: unknown): AppData | null {
@@ -178,13 +231,24 @@ export function normalizeAppData(input: unknown): AppData | null {
     ? input.dismissedNotifications.filter((id): id is string => typeof id === 'string')
     : []
 
+  const apiConnections = normalizeApiConnections(input.apiConnections)
+
   const rawProfile = isRecord(input.profile) ? input.profile : {}
   const profile = {
     name: str(rawProfile.name) || 'Ario Johari',
     role: str(rawProfile.role) || 'Admin',
   }
 
-  return { version: 2, profile, workspaces, tools, accounts, events, dismissedNotifications }
+  return {
+    version: 2,
+    profile,
+    workspaces,
+    tools,
+    accounts,
+    events,
+    dismissedNotifications,
+    apiConnections,
+  }
 }
 
 function readKey(key: string): unknown | null {
@@ -231,8 +295,19 @@ export function clearData(): void {
   }
 }
 
-export function exportData(data: AppData): string {
-  return JSON.stringify(data, null, 2)
+export interface ExportOptions {
+  /** کلیدهای API به‌صورت پیش‌فرض در فایل پشتیبان قرار نمی‌گیرند */
+  includeApiKeys?: boolean
+}
+
+export function exportData(data: AppData, options: ExportOptions = {}): string {
+  const snapshot = options.includeApiKeys
+    ? data
+    : {
+        ...data,
+        apiConnections: data.apiConnections.map((connection) => ({ ...connection, key: '' })),
+      }
+  return JSON.stringify(snapshot, null, 2)
 }
 
 export function parseImport(text: string): { data?: AppData; error?: 'invalid' | 'schema' } {

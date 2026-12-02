@@ -10,6 +10,7 @@ import { fmt } from '../i18n/translations'
 import type { AccountStatus } from '../core/types'
 import PageHeader from '../components/PageHeader'
 import EmptyState from '../components/EmptyState'
+import ApiVault from './ApiVault'
 
 const STATUSES: AccountStatus[] = ['ok', 'warning', 'critical', 'exhausted', 'unknown']
 const STATUS_RANK: Record<AccountStatus, number> = {
@@ -27,6 +28,7 @@ export default function AccountsPage() {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<AccountStatus | 'all'>('all')
   const [sort, setSort] = useState<SortKey>('usage')
+  const [tab, setTab] = useState<'accounts' | 'api'>('accounts')
 
   const now = Date.now()
   const rows = data.accounts
@@ -75,14 +77,40 @@ export default function AccountsPage() {
 
   return (
     <div>
-      <PageHeader title={t.accountsTitle} subtitle={t.accountsSubtitle}>
-        <button type="button" className="btn btn-primary" onClick={() => openAccount()}>
-          <Plus size={16} aria-hidden="true" />
-          {t.addAccount}
-        </button>
+      <PageHeader
+        title={t.accountsTitle}
+        subtitle={tab === 'api' ? t.apiVaultSubtitle : t.accountsSubtitle}
+      >
+        {tab === 'accounts' ? (
+          <button type="button" className="btn btn-primary" onClick={() => openAccount()}>
+            <Plus size={16} aria-hidden="true" />
+            {t.addAccount}
+          </button>
+        ) : null}
       </PageHeader>
 
-      {totalAccounts === 0 ? (
+      <div className="page-tabs segmented" role="group" aria-label={t.accountsTitle}>
+        <button
+          type="button"
+          className={tab === 'accounts' ? 'is-active' : ''}
+          aria-pressed={tab === 'accounts'}
+          onClick={() => setTab('accounts')}
+        >
+          {t.accounts}
+        </button>
+        <button
+          type="button"
+          className={tab === 'api' ? 'is-active' : ''}
+          aria-pressed={tab === 'api'}
+          onClick={() => setTab('api')}
+        >
+          {t.apiKeysTab}
+        </button>
+      </div>
+
+      {tab === 'api' ? (
+        <ApiVault />
+      ) : totalAccounts === 0 ? (
         <div className="panel">
           <EmptyState
             icon={KeyRound}

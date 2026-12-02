@@ -9,6 +9,7 @@ import type {
   UsageEvent,
   Workspace,
 } from '../core/types'
+import type { ApiTestResult } from '../core/apiConnection'
 import type { Dict, Lang } from '../i18n/translations'
 import type { ThemeMode } from '../platform/preferences'
 import type { Section } from './router'
@@ -53,6 +54,9 @@ export interface AppApi {
   deleteUsage: (id: string) => void
   deleteWorkspace: (id: string) => void
   replaceData: (data: AppData) => void
+
+  testApiConnection: (providerId: string, key: string) => Promise<ApiTestResult>
+  removeApiConnection: (providerId: string) => void
 
   markNotificationsRead: (ids: string[]) => void
 }

@@ -43,6 +43,20 @@ async function inspect(page, lang, label, width, height) {
   }
   if (errors.length > 0) problems.push(`page errors: ${errors.join('; ')}`)
 
+  await page.goto(`${base}accounts`)
+  await page
+    .getByRole('button', {
+      name: lang === 'fa' ? 'کلیدهای API' : 'API keys',
+      exact: true,
+    })
+    .click()
+  const apiCards = await page.locator('.api-card').count()
+  if (apiCards !== 12) problems.push(`api cards=${apiCards}`)
+  const apiOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
+  if (Math.abs(apiOverflow) > 2) problems.push(`api vault overflow ${apiOverflow}px`)
+
   rows.push({
     lang,
     layout: mobile ? 'mobile' : width > 1180 ? 'desktop' : 'tablet',

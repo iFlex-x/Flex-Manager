@@ -5,7 +5,7 @@ const base = (process.env.SMOKE_BASE_URL ?? 'https://iflex-x.github.io/Flex-Mana
   /\/?$/,
   '/',
 )
-const expectedVersion = process.env.SMOKE_VERSION ?? 'v2.0.0'
+const expectedVersion = process.env.SMOKE_VERSION ?? 'v2.1.0'
 const failures = []
 const checks = []
 
@@ -50,6 +50,14 @@ try {
   check(
     'reloading /tools keeps the section',
     await page.getByRole('heading', { name: 'Tools', exact: true }).isVisible(),
+  )
+
+  await page.goto(`${base}accounts`, { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'API keys', exact: true }).click()
+  check('API key vault renders twelve providers', (await page.locator('.api-card').count()) === 12)
+  check(
+    'API key security notice renders',
+    await page.getByText('Keys stay in this browser').isVisible(),
   )
 
   await page.setViewportSize({ width: 390, height: 844 })
