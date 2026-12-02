@@ -1217,7 +1217,7 @@ svg {
   display: block;
   height: 4px;
   border-radius: 3px;
-  background: var(--border-soft);
+  background: color-mix(in srgb, var(--info) 16%, var(--border-soft));
   overflow: hidden;
 }
 
