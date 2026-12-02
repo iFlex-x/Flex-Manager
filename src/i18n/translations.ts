@@ -346,6 +346,8 @@ export interface Dict {
   autoApi: string
   manual: string
   needAttention: string
+  reducedMotion: string
+  noPreference: string
 }
 
 export const DICTS: Record<Lang, Dict> = {
@@ -704,6 +706,8 @@ export const DICTS: Record<Lang, Dict> = {
     autoApi: 'Auto API check',
     manual: 'Manual entry',
     needAttention: 'Need attention',
+    reducedMotion: 'Reduce motion',
+    noPreference: 'No preference',
   },
   fa: {
     appTitle: 'Flex Manager',
@@ -1061,6 +1065,8 @@ export const DICTS: Record<Lang, Dict> = {
     autoApi: 'چک خودکار API',
     manual: 'ثبت دستی',
     needAttention: 'نیازمند توجه',
+    reducedMotion: 'کاهش حرکات',
+    noPreference: 'هیچکاهش',
   },
 }
 

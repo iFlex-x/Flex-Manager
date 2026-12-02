@@ -31,6 +31,8 @@ export default function SettingsPage() {
     lang,
     theme,
     defaultUnit,
+    reducedMotion,
+    setReducedMotion,
     setLanguage,
     setTheme,
     setDefaultUnit,
@@ -159,6 +161,28 @@ export default function SettingsPage() {
                 </option>
               ))}
             </select>
+          </div>
+
+          <div className="setting-block">
+            <div className="setting-label">
+              <strong>{t.reducedMotion}</strong>
+            </div>
+            <div className="segmented">
+              {['no-preference', 'reduce'].map((value) => {
+                const isActive = reducedMotion ? value === 'reduce' : value === 'no-preference'
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    className={isActive ? 'is-active' : ''}
+                    aria-pressed={isActive}
+                    onClick={() => setReducedMotion(value === 'reduce')}
+                  >
+                    {value === 'reduce' ? t.reducedMotion : t.noPreference}
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </Panel>
 
