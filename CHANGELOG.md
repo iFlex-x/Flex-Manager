@@ -2,6 +2,33 @@
 
 All notable changes to Flex Manager are documented here.
 
+## [2.1.0] — 2026-12-03
+
+### Added
+
+- Local API-key vault as a second tab on the Accounts page, without changing the 8-item sidebar.
+- Twelve browser-compatible providers: Mistral, Hugging Face, Qwen, Zhipu AI, DeepSeek, SiliconFlow, DeepInfra, Novita AI, MiniMax, Nebius, StepFun and Baichuan.
+- Official “Get API key” links, free-tier badges and direct-from-browser connection tests for every provider.
+- Real key validation with `Authorization: Bearer` requests, distinct connected/rejected/error states, last-checked time and localized error messages.
+- Masked key display, show/hide control, and remove-key flow with confirmation.
+- Local-only security notice explaining that keys are stored unencrypted in `localStorage` and never sent through a proxy.
+- Optional “Include API keys in export” setting; backups exclude keys by default.
+- Unit coverage for key masking, request headers, 401/403/429/5xx, network/timeout failures, connection normalization and key-safe exports.
+- E2E coverage for testing a key, rejecting an invalid key, persistence after reload, backup inclusion/exclusion, removal and mobile layout.
+- Live smoke checks for the 12-provider vault.
+
+### Changed
+
+- Accounts page now has Accounts / API keys tabs.
+- Backup export warns when keys are excluded or included in plain text.
+- Version bumped to `v2.1.0`.
+
+### Notes
+
+- There is still no backend or database. Keys stay in the current browser and are sent only to the selected provider during a connection test.
+- The API test validates authentication only; quota values remain manually entered.
+- The legacy demo remains available at tag `v1.0-demo` and in `legacy/`.
+
 ## [2.0.0] — 2026-12-02
 
 ### Added
