@@ -8,16 +8,20 @@ import {
   saveData,
 } from './platform/storage'
 import {
+  applyAccent,
   applyLang,
   applyTheme,
   getDefaultUnit,
   getReducedMotion,
+  getStoredAccent,
   getStoredLang,
   getStoredTheme,
+  saveAccent,
   saveDefaultUnit,
   saveLang,
   saveReducedMotion,
   saveTheme,
+  type AccentColor,
   type ThemeMode,
 } from './platform/preferences'
 import { notificationsFor } from './core/derive'
@@ -75,6 +79,7 @@ export default function App() {
   const [data, setData] = useState<AppData>(() => loadData())
   const [lang, setLanguageState] = useState<Lang>(() => getStoredLang())
   const [theme, setThemeState] = useState<ThemeMode>(() => getStoredTheme())
+  const [accentColor, setAccentColorState] = useState<AccentColor>(() => getStoredAccent())
   const [defaultUnit, setDefaultUnitState] = useState<QuotaUnit>(() => getDefaultUnit())
   const [reducedMotion, setReducedMotionState] = useState<boolean>(() => getReducedMotion())
   const [section, setSection] = useState<Section>(() => readSection())
@@ -130,19 +135,24 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    const reduced = reducedMotion || !('matchMedia' in window) ? 'reduce' : 'no-preference'
-    document.documentElement.style.setProperty(
-      'animation-duration',
-      reduced === 'reduce' ? '0.01ms !important' : 'initial'
-    )
-    document.documentElement.style.setProperty(
-      'transition-duration',
-      reduced === 'reduce' ? '0.01ms !important' : 'initial'
-    )
+    const root = document.documentElement
+    if (reducedMotion) {
+      root.style.setProperty('animation-duration', '0.01ms', 'important')
+      root.style.setProperty('transition-duration', '0.01ms', 'important')
+    } else {
+      root.style.removeProperty('animation-duration')
+      root.style.removeProperty('transition-duration')
+    }
   }, [reducedMotion])
 
   function setTheme(next: ThemeMode) {
     setThemeState(next)
+  }
+
+  function setAccentColor(next: AccentColor) {
+    setAccentColorState(next)
+    saveAccent(next)
+    applyAccent(next, theme)
   }
 
   function setReducedMotion(next: boolean) {
@@ -401,6 +411,7 @@ export default function App() {
     workspace,
     section,
     theme,
+    accentColor,
     defaultUnit,
     reducedMotion,
     notifications,
@@ -408,6 +419,7 @@ export default function App() {
     navigate,
     setLanguage,
     setTheme,
+    setAccentColor,
     setDefaultUnit,
     setReducedMotion,
     setActiveWorkspace,

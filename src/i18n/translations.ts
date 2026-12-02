@@ -20,6 +20,13 @@ export interface Dict {
   themeSystem: string
   themeLight: string
   themeDark: string
+  accentColor: string
+  accentGreen: string
+  accentBlue: string
+  accentViolet: string
+  accentOrange: string
+  accentRose: string
+  accentTeal: string
   openMenu: string
   closeMenu: string
   toggleSidebar: string
@@ -368,6 +375,13 @@ export const DICTS: Record<Lang, Dict> = {
     themeSystem: 'System',
     themeLight: 'Light',
     themeDark: 'Dark',
+    accentColor: 'Accent color',
+    accentGreen: 'Green',
+    accentBlue: 'Blue',
+    accentViolet: 'Violet',
+    accentOrange: 'Orange',
+    accentRose: 'Rose',
+    accentTeal: 'Teal',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     toggleSidebar: 'Toggle sidebar',
@@ -726,6 +740,13 @@ export const DICTS: Record<Lang, Dict> = {
     themeSystem: 'سیستم',
     themeLight: 'روشن',
     themeDark: 'تیره',
+    accentColor: 'رنگ تأکیدی',
+    accentGreen: 'سبز',
+    accentBlue: 'آبی',
+    accentViolet: 'بنفش',
+    accentOrange: 'نارنجی',
+    accentRose: 'صورتی',
+    accentTeal: 'سبزآبی',
     openMenu: 'باز کردن منو',
     closeMenu: 'بستن منو',
     toggleSidebar: 'باز و بستن نوار کنار',

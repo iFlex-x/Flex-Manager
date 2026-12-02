@@ -2,6 +2,18 @@
 
 All notable changes to Flex Manager are documented here.
 
+## [2.1.2] — 2026-12-03
+
+### Added
+
+- Accent color picker in Settings with 6 presets (green, blue, violet, orange, rose, teal), persisted in `localStorage` and applied across dark/light themes.
+- Settings E2E coverage for accent color and reduced-motion persistence.
+
+### Changed
+
+- Refactored hardcoded accent values to theme-aware CSS variables/color-mix.
+- Version bumped to `v2.1.2`.
+
 ## [2.1.1] — 2026-12-03
 
 ### Added

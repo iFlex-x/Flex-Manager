@@ -11,7 +11,7 @@ import type {
 } from '../core/types'
 import type { ApiTestResult } from '../core/apiConnection'
 import type { Dict, Lang } from '../i18n/translations'
-import type { ThemeMode } from '../platform/preferences'
+import type { AccentColor, ThemeMode } from '../platform/preferences'
 import type { Section } from './router'
 
 export interface ConfirmRequest {
@@ -30,6 +30,7 @@ export interface AppApi {
   workspace: Workspace
   section: Section
   theme: ThemeMode
+  accentColor: AccentColor
   defaultUnit: QuotaUnit
   reducedMotion: boolean
   notifications: AppNotification[]
@@ -38,6 +39,7 @@ export interface AppApi {
   navigate: (section: Section) => void
   setLanguage: (lang: Lang) => void
   setTheme: (theme: ThemeMode) => void
+  setAccentColor: (accent: AccentColor) => void
   setDefaultUnit: (unit: QuotaUnit) => void
   setReducedMotion: (reducedMotion: boolean) => void
   setActiveWorkspace: (workspaceId: string) => void

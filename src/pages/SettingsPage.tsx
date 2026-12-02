@@ -13,7 +13,7 @@ import { useApp } from '../app/context'
 import { REPO_URL, RELEASE_URL } from '../core/links'
 import { APP_VERSION } from '../core/version'
 import type { QuotaUnit } from '../core/types'
-import type { ThemeMode } from '../platform/preferences'
+import { type AccentColor, type ThemeMode } from '../platform/preferences'
 import PageHeader from '../components/PageHeader'
 import Panel from '../components/Panel'
 
@@ -24,17 +24,28 @@ const THEMES: { id: ThemeMode; icon: typeof Sun; key: 'themeSystem' | 'themeLigh
   { id: 'dark', icon: Moon, key: 'themeDark' },
 ]
 
+const ACCENT_META: { id: AccentColor; key: 'accentGreen' | 'accentBlue' | 'accentViolet' | 'accentOrange' | 'accentRose' | 'accentTeal'; color: string }[] = [
+  { id: 'green', key: 'accentGreen', color: '#22c55e' },
+  { id: 'blue', key: 'accentBlue', color: '#3b82f6' },
+  { id: 'violet', key: 'accentViolet', color: '#8b5cf6' },
+  { id: 'orange', key: 'accentOrange', color: '#f97316' },
+  { id: 'rose', key: 'accentRose', color: '#f43f5e' },
+  { id: 'teal', key: 'accentTeal', color: '#14b8a6' },
+]
+
 export default function SettingsPage() {
   const {
     data,
     t,
     lang,
     theme,
+    accentColor,
     defaultUnit,
     reducedMotion,
     setReducedMotion,
     setLanguage,
     setTheme,
+    setAccentColor,
     setDefaultUnit,
     updateProfile,
     notify,
@@ -142,6 +153,27 @@ export default function SettingsPage() {
                   </button>
                 )
               })}
+            </div>
+          </div>
+
+          <div className="setting-block">
+            <div className="setting-label">
+              <strong>{t.accentColor}</strong>
+            </div>
+            <div className="accent-swatches" role="group" aria-label={t.accentColor}>
+              {ACCENT_META.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`accent-swatch${accentColor === item.id ? ' is-active' : ''}`}
+                  aria-pressed={accentColor === item.id}
+                  aria-label={t[item.key]}
+                  title={t[item.key]}
+                  onClick={() => setAccentColor(item.id)}
+                >
+                  <span style={{ background: item.color }} />
+                </button>
+              ))}
             </div>
           </div>
 

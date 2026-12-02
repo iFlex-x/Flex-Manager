@@ -217,9 +217,16 @@ test('settings persist profile, language, direction and theme', async ({ page })
   await page.getByRole('button', { name: 'Dark' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 
+  await page.getByRole('button', { name: 'Blue', exact: true }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'blue')
+
+  await page.getByRole('button', { name: 'Reduce motion', exact: true }).click()
+  await expect(page.locator('html')).toHaveAttribute('style', /animation-duration/)
+
   await page.reload()
   await expect(page.locator('.profile-name')).toHaveText('Sara Ahmadi')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'blue')
 })
 
 test('backup export, reset and invalid import', async ({ page }) => {
