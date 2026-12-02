@@ -60,6 +60,7 @@ export interface Dict {
   addTool: string
   usage: string
   settings: string
+  logUsage: string
 }
 
 export const DICTS: Record<Lang, Dict> = {
@@ -132,6 +133,7 @@ export const DICTS: Record<Lang, Dict> = {
     addTool: 'Add tool',
     usage: 'Usage',
     settings: 'Settings',
+    logUsage: 'Log usage',
   },
   fa: {
     title: 'Flex Manager',
@@ -202,6 +204,7 @@ export const DICTS: Record<Lang, Dict> = {
     addTool: 'افزودن ابزار',
     usage: 'استفاده',
     settings: 'تنظیمات',
+    logUsage: 'ثبت مصرف',
   },
 }
 

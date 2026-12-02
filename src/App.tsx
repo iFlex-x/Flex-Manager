@@ -5,15 +5,13 @@ import { formatNumber, formatPercent } from './core/format'
 import { getDict, type Lang } from './i18n/translations'
 import { clearData, loadData, saveData } from './platform/storage'
 import {
-  applyLang,
-  applyTheme,
-  getStoredLang,
-  getStoredTheme,
-  saveLang,
-  saveTheme,
-  type ThemeMode,
+  applyLang, applyTheme, getStoredLang, getStoredTheme, saveLang, saveTheme, type ThemeMode,
 } from './platform/preferences'
 import type { AppData } from './core/types'
+import AddAccountDialog from './components/AddAccountDialog'
+import UsageEntryDialog from './components/UsageEntryDialog'
+
+import './components/dialog.css'
 
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
 
@@ -22,6 +20,8 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(() => getStoredLang())
   const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme())
   const [activeSection, setActiveSection] = useState('dashboard')
+  const [addOpen, setAddOpen] = useState(false)
+  const [usageOpen, setUsageOpen] = useState(false)
 
   const t = getDict(lang)
 
@@ -64,11 +64,6 @@ export default function App() {
   const avg = rows.length
     ? rows.reduce((sum, r) => sum + r.metrics.percentUsed, 0) / rows.length
     : 0
-
-  function resetDemo() {
-    clearData()
-    setData(loadData())
-  }
 
   const themeLabel: Record<ThemeMode, string> = {
     system: t.themeSystem,
@@ -143,8 +138,11 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <button type="button" className="btn-add">
+            <button type="button" className="btn-add" onClick={() => setAddOpen(true)}>
               ✨ {t.addTool || 'Add tool'}
+            </button>
+            <button type="button" className="btn-add" onClick={() => setUsageOpen(true)}>
+              📝 {t.logUsage || 'Log usage'}
             </button>
           </div>
         </header>
@@ -177,7 +175,6 @@ export default function App() {
         </section>
 
         <section className="grid-2">
-          {/* Usage chart */}
           <Panel title={t.usageChart || 'Usage · Last 14 days'} sub={t.usageChartSub || 'Total time spent in your tools per day'} grow>
             <div className="chart-area">{t.noData || 'No usage recorded in this period'}</div>
             <div className="chart-x-axis">
@@ -187,7 +184,6 @@ export default function App() {
             </div>
           </Panel>
 
-          {/* Top tools */}
           <Panel title={t.topTools || 'Top tools'} sub={t.topToolsSub || 'By time · Last 30 days'}>
             <ol className="top-list">
               {rows.slice(0, 3).map(({ account }) => (
@@ -201,7 +197,6 @@ export default function App() {
         </section>
 
         <section className="grid-2">
-          {/* Quick access */}
           <Panel title={t.quickAccess || 'Quick access'} sub={t.quickAccessSub || 'Pinned and most used tools'}>
             <div className="quick-list">
               {rows.map(({ account }) => (
@@ -217,7 +212,6 @@ export default function App() {
             </div>
           </Panel>
 
-          {/* Tools by category */}
           <Panel title={t.toolsByCategory || 'Tools by category'}>
             <div className="donut-wrap">
               <div className="donut">
@@ -261,21 +255,28 @@ export default function App() {
 
         <footer className="footer">
           <p>{t.footerNote || 'Data is stored only in this browser (localStorage).'}</p>
-          <button type="button" onClick={resetDemo}>
+          <button type="button" onClick={() => { clearData(); setData(loadData()) }}>
             {t.resetDemo || 'Reset demo data'}
           </button>
         </footer>
+
+        <AddAccountDialog
+          open={addOpen}
+          onClose={() => setAddOpen(false)}
+          onSave={(acc) => setData({ ...data, accounts: [...data.accounts, acc] })}
+        />
+        <UsageEntryDialog
+          open={usageOpen}
+          accounts={data.accounts}
+          onClose={() => setUsageOpen(false)}
+          onSave={(evt) => setData({ ...data, events: [...data.events, evt] })}
+        />
       </main>
     </div>
   )
 }
 
-function StatCard(props: {
-  title: string
-  value: string
-  sub: string
-  icon: string
-}) {
+function StatCard(props: { title: string; value: string; sub: string; icon: string }) {
   return (
     <div className="stat-card">
       <div className="stat-header">
