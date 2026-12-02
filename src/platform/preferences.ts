@@ -69,6 +69,24 @@ export function saveDefaultUnit(unit: QuotaUnit): void {
   }
 }
 
+const REDUCED_MOTION_KEY = 'flex-manager:reduced-motion'
+
+export function getReducedMotion(): boolean {
+  try {
+    return localStorage.getItem(REDUCED_MOTION_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+
+export function saveReducedMotion(value: boolean): void {
+  try {
+    localStorage.setItem(REDUCED_MOTION_KEY, value ? 'true' : 'false')
+  } catch {
+    // ignore
+  }
+}
+
 /** قبل از رندر اجرا می‌شود تا فلشِ تم/زبان دیده نشود. */
 export function initPreferences(): void {
   applyTheme(getStoredTheme())

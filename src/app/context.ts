@@ -31,6 +31,7 @@ export interface AppApi {
   section: Section
   theme: ThemeMode
   defaultUnit: QuotaUnit
+  reducedMotion: boolean
   notifications: AppNotification[]
   unreadNotifications: AppNotification[]
 
@@ -38,6 +39,7 @@ export interface AppApi {
   setLanguage: (lang: Lang) => void
   setTheme: (theme: ThemeMode) => void
   setDefaultUnit: (unit: QuotaUnit) => void
+  setReducedMotion: (reducedMotion: boolean) => void
   setActiveWorkspace: (workspaceId: string) => void
   updateProfile: (profile: Profile) => void
   notify: (message: string) => void

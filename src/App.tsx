@@ -11,10 +11,12 @@ import {
   applyLang,
   applyTheme,
   getDefaultUnit,
+  getReducedMotion,
   getStoredLang,
   getStoredTheme,
   saveDefaultUnit,
   saveLang,
+  saveReducedMotion,
   saveTheme,
   type ThemeMode,
 } from './platform/preferences'
@@ -74,6 +76,7 @@ export default function App() {
   const [lang, setLanguageState] = useState<Lang>(() => getStoredLang())
   const [theme, setThemeState] = useState<ThemeMode>(() => getStoredTheme())
   const [defaultUnit, setDefaultUnitState] = useState<QuotaUnit>(() => getDefaultUnit())
+  const [reducedMotion, setReducedMotionState] = useState<boolean>(() => getReducedMotion())
   const [section, setSection] = useState<Section>(() => readSection())
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [dialog, setDialog] = useState<DialogState | null>(null)
@@ -126,8 +129,25 @@ export default function App() {
     return () => media.removeEventListener('change', onChange)
   }, [theme])
 
+  useEffect(() => {
+    const reduced = reducedMotion || !('matchMedia' in window) ? 'reduce' : 'no-preference'
+    document.documentElement.style.setProperty(
+      'animation-duration',
+      reduced === 'reduce' ? '0.01ms !important' : 'initial'
+    )
+    document.documentElement.style.setProperty(
+      'transition-duration',
+      reduced === 'reduce' ? '0.01ms !important' : 'initial'
+    )
+  }, [reducedMotion])
+
   function setTheme(next: ThemeMode) {
     setThemeState(next)
+  }
+
+  function setReducedMotion(next: boolean) {
+    setReducedMotionState(next)
+    saveReducedMotion(next)
   }
 
   useEffect(() => {
@@ -382,12 +402,14 @@ export default function App() {
     section,
     theme,
     defaultUnit,
+    reducedMotion,
     notifications,
     unreadNotifications,
     navigate,
     setLanguage,
     setTheme,
     setDefaultUnit,
+    setReducedMotion,
     setActiveWorkspace,
     updateProfile,
     notify,
