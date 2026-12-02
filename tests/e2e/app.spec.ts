@@ -189,6 +189,19 @@ test('usage CSV export downloads', async ({ page }) => {
   expect(download.suggestedFilename()).toMatch(/\.csv$/)
 })
 
+test('deep links and reload open the requested section', async ({ page }) => {
+  await page.goto('/tools')
+  await expect(page.getByRole('heading', { name: 'Tools', exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Tools', exact: true })).toBeVisible()
+
+  await page.goto('/accounts')
+  await expect(page.getByRole('heading', { name: 'Accounts', exact: true })).toBeVisible()
+
+  await page.goto('/usage')
+  await expect(page.getByRole('heading', { name: 'Usage', exact: true })).toBeVisible()
+})
+
 test('responsive: no horizontal overflow and tables become cards', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.reload()
