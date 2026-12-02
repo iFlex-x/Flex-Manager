@@ -8,6 +8,7 @@ import {
   applyLang, applyTheme, getStoredLang, getStoredTheme, saveLang, saveTheme, type ThemeMode,
 } from './platform/preferences'
 import type { AppData } from './core/types'
+import { APP_VERSION } from './core/version'
 import AddAccountDialog from './components/AddAccountDialog'
 import UsageEntryDialog from './components/UsageEntryDialog'
 
@@ -255,6 +256,7 @@ export default function App() {
 
         <footer className="footer">
           <p>{t.footerNote || 'Data is stored only in this browser (localStorage).'}</p>
+          <span className="footer-version">{APP_VERSION}</span>
           <button type="button" onClick={() => { clearData(); setData(loadData()) }}>
             {t.resetDemo || 'Reset demo data'}
           </button>

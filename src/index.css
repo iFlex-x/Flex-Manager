@@ -556,6 +556,13 @@ body {
   border-color: var(--accent);
 }
 
+.footer-version {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .stats {
