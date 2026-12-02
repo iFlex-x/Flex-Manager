@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeAppData, parseImport } from '../../src/platform/storage'
+import { exportData, normalizeAppData, parseImport } from '../../src/platform/storage'
 
 const legacy = {
   version: 1,
@@ -50,6 +50,7 @@ describe('normalizeAppData', () => {
     expect(data?.events[0].toolId).toBe('tool-acc-1')
     expect(data?.events[0].durationSec).toBe(1200)
     expect(data?.dismissedNotifications).toEqual([])
+    expect(data?.apiConnections).toEqual([])
   })
 
   it('rejects unsupported versions and missing collections', () => {
@@ -89,6 +90,77 @@ describe('normalizeAppData', () => {
     const data = normalizeAppData(input)
     expect(data?.profile).toEqual({ name: 'Sara', role: 'Owner' })
     expect(data?.workspaces[0].name).toBe('A')
+    expect(data?.apiConnections).toEqual([])
+  })
+
+  it('normalizes api connections and drops empty or duplicate keys', () => {
+    const data = normalizeAppData({
+      version: 2,
+      workspaces: [{ id: 'ws-a', name: 'A' }],
+      tools: [],
+      accounts: [],
+      events: [],
+      apiConnections: [
+        {
+          providerId: 'mistral',
+          key: '  secret  ',
+          status: 'connected',
+          lastCheckedAt: '2026-12-03T10:00:00.000Z',
+        },
+        { providerId: 'mistral', key: 'duplicate' },
+        { providerId: 'qwen', key: '   ' },
+        { providerId: '', key: 'orphan' },
+        { providerId: 'zhipu', key: 'z-key', status: 'nonsense', lastError: 'nope' },
+        { providerId: 'deepseek', key: 'd-key', status: 'error', lastError: 'network' },
+      ],
+    })
+
+    expect(data?.apiConnections).toEqual([
+      {
+        providerId: 'mistral',
+        key: 'secret',
+        status: 'connected',
+        lastCheckedAt: '2026-12-03T10:00:00.000Z',
+        lastError: undefined,
+      },
+      {
+        providerId: 'zhipu',
+        key: 'z-key',
+        status: 'untested',
+        lastCheckedAt: undefined,
+        lastError: undefined,
+      },
+      {
+        providerId: 'deepseek',
+        key: 'd-key',
+        status: 'error',
+        lastCheckedAt: undefined,
+        lastError: 'network',
+      },
+    ])
+  })
+})
+
+describe('exportData', () => {
+  const base = normalizeAppData({
+    version: 2,
+    workspaces: [{ id: 'ws-a', name: 'A' }],
+    tools: [],
+    accounts: [],
+    events: [],
+    apiConnections: [{ providerId: 'mistral', key: 'super-secret-key', status: 'connected' }],
+  })
+
+  it('excludes api keys from backups by default', () => {
+    expect(base).not.toBeNull()
+    const json = exportData(base!)
+    expect(json).not.toContain('super-secret-key')
+    expect(json).toContain('"apiConnections"')
+  })
+
+  it('includes api keys only when explicitly requested', () => {
+    expect(base).not.toBeNull()
+    expect(exportData(base!, { includeApiKeys: true })).toContain('super-secret-key')
   })
 })
 

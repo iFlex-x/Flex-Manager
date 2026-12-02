@@ -104,5 +104,6 @@ export function seedData(): AppData {
     accounts,
     events,
     dismissedNotifications: [],
+    apiConnections: [],
   }
 }
