@@ -1,31 +1,34 @@
 import type { QuotaUnit } from './types'
+import { DICTS, type Lang } from '../i18n/translations'
 
-const UNIT_LABEL: Record<QuotaUnit, string> = {
-  tokens: 'توکن',
-  messages: 'پیام',
-  requests: 'درخواست',
-  credits: 'کردیت',
-  usd: 'دلار',
-  days: 'روز',
+function localeOf(lang: Lang): string {
+  return lang === 'fa' ? 'fa-IR' : 'en-US'
 }
 
-const fa = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 })
-const faDecimal = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 })
-
-export function formatAmount(value: number, unit: QuotaUnit): string {
+export function formatNumber(value: number, lang: Lang, maxFractionDigits = 0): string {
   if (!Number.isFinite(value)) return '—'
-  const nf = value < 10 ? faDecimal : fa
-  return `${nf.format(value)} ${UNIT_LABEL[unit]}`
+  return new Intl.NumberFormat(localeOf(lang), { maximumFractionDigits: maxFractionDigits }).format(
+    value,
+  )
 }
 
-export function formatPercent(value: number): string {
-  return `${fa.format(Math.min(100, Math.max(0, value)))}٪`
+export function formatAmount(value: number, unit: QuotaUnit, lang: Lang): string {
+  if (!Number.isFinite(value)) return '—'
+  const digits = value < 10 ? 2 : 0
+  return `${formatNumber(value, lang, digits)} ${DICTS[lang].units[unit]}`
 }
 
-export function formatDays(days: number | null): string {
-  if (days === null || !Number.isFinite(days)) return '—'
-  if (days <= 0) return 'تمام شده'
-  if (days < 1) return 'کمتر از ۱ روز'
-  if (days > 999) return 'بیش از ۹۹۹ روز'
-  return `${fa.format(days)} روز`
+export function formatPercent(value: number, lang: Lang): string {
+  const p = Math.min(100, Math.max(0, value))
+  const n = formatNumber(p, lang, 0)
+  return lang === 'fa' ? `${n}٪` : `${n}%`
+}
+
+export function formatDays(days: number | null, lang: Lang): string {
+  const d = DICTS[lang]
+  if (days === null || !Number.isFinite(days)) return d.notAvailable
+  if (days <= 0) return d.exhaustedMsg
+  if (days < 1) return d.lessThanOneDay
+  if (days > 999) return d.moreThan999
+  return `${formatNumber(days, lang, 0)} ${d.dayUnit}`
 }

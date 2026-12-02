@@ -40,11 +40,3 @@ export function metricsFor(
 
   return { remaining, percentUsed, status, dailyBurn, daysLeft, hitDate, resetsInDays }
 }
-
-export const STATUS_LABEL: Record<AccountStatus, string> = {
-  ok: 'سالم',
-  warning: 'نزدیک محدودیت',
-  critical: 'بحرانی',
-  exhausted: 'تمام‌شده',
-  unknown: 'نامشخص',
-}

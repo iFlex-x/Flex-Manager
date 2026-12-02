@@ -14,14 +14,14 @@ export function seedData(): AppData {
     {
       id: 'acc-deepseek',
       providerId: 'deepseek',
-      label: 'DeepSeek · اکانت اصلی',
+      label: 'DeepSeek · Main account',
       plan: 'Pay-as-you-go',
       unit: 'usd',
       limitKind: 'balance',
       quotaTotal: 20,
       quotaUsed: 14.6,
       lastCheckedAt: iso(0, -2),
-      note: 'موجودی از API رسمی خوانده می‌شود.',
+      note: 'Balance read from the official API.',
       createdAt,
       updatedAt: iso(0),
     },
@@ -35,7 +35,7 @@ export function seedData(): AppData {
       quotaTotal: 40,
       quotaUsed: 36,
       resetAt: iso(0, 5),
-      note: 'پنجره‌ی چرخشی ۵ ساعته.',
+      note: '5-hour rolling window.',
       createdAt,
       updatedAt: iso(0),
     },
@@ -87,7 +87,7 @@ export function seedData(): AppData {
       accountId,
       amount,
       at: iso(-daysAgo),
-      note: 'مصرف روزانه',
+      note: 'Daily usage',
     })
   }
 
