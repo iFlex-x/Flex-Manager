@@ -2,6 +2,16 @@
 
 All notable changes to Flex Manager are documented here.
 
+## [2.1.1] — 2026-12-03
+
+### Added
+
+- Reduced-motion preference in Settings, persisted in `localStorage` and applied across the app.
+
+### Changed
+
+- Version bumped to `v2.1.1`.
+
 ## [2.1.0] — 2026-12-03
 
 ### Added

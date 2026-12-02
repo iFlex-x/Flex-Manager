@@ -3,14 +3,14 @@
 داشبورد **local-first** برای مدیریت ابزارها، اکانت‌ها و مصرف هوش مصنوعی؛ با رابط دوزبانه (فارسی/انگلیسی)، پشتیبانی کامل RTL و طراحی واکنش‌گرا.
 
 [![Live](https://img.shields.io/badge/live-iflex--x.github.io%2FFlex--Manager-22c55e)](https://iflex-x.github.io/Flex-Manager/)
-[![Release](https://img.shields.io/badge/release-v2.1.0-3b82f6)](https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.1.0)
+[![Release](https://img.shields.io/badge/release-v2.1.1-3b82f6)](https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.1.1)
 [![License](https://img.shields.io/badge/branch-v2-8b5cf6)](https://github.com/iFlex-x/Flex-Manager/tree/v2)
 
 ## لینک‌ها
 
 - **نسخه‌ی زنده:** https://iflex-x.github.io/Flex-Manager/
 - **ریپازیتوری:** https://github.com/iFlex-x/Flex-Manager
-- **Release:** https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.1.0
+- **Release:** https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.1.1
 - **نسخه‌ی قبلی:** تگ `v1.0-demo` و پوشه‌ی `legacy/` دست‌نخورده باقی مانده‌اند.
 
 ## اسکرین‌شات‌ها

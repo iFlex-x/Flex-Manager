@@ -1,15 +1,15 @@
-# گزارش تحویل — Flex Manager v2.1.0
+# گزارش تحویل — Flex Manager v2.1.1
 
 تاریخ: ۲۰۲۶-۱۲-۰۳
 
 ## خلاصه
 
-نسخه‌ی وب Flex Manager با React 19 + TypeScript + Vite روی GitHub Pages منتشر شده است. رابط کاربری با تصویر مرجع (`Capture.PNG`) هم‌تراز است، همه‌ی بخش‌ها و عملیات اصلی کار می‌کنند و داده‌ها به‌صورت local-first در مرورگر نگهداری می‌شوند. نسخه‌ی ۲.۱ گنجینه‌ی کلید API با ۱۲ سرویس‌دهنده و تست اتصال واقعی از مرورگر را اضافه می‌کند.
+نسخه‌ی وب Flex Manager با React 19 + TypeScript + Vite روی GitHub Pages منتشر شده است. رابط کاربری با تصویر مرجع (`Capture.PNG`) هم‌تراز است، همه‌ی بخش‌ها و عملیات اصلی کار می‌کنند و داده‌ها به‌صورت local-first در مرورگر نگهداری می‌شوند. نسخه‌ی ۲.۱ گنجینه‌ی کلید API با ۱۲ سرویس‌دهنده و تست اتصال واقعی از مرورگر را اضافه می‌کند و نسخه‌ی ۲.۱.۱ گزینه‌ی «کاهش حرکات» را در تنظیمات اضافه می‌کند.
 
 - **Live:** https://iflex-x.github.io/Flex-Manager/
-- **Release:** https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.1.0
-- **PR:** https://github.com/iFlex-x/Flex-Manager/pull/1
-- **نسخه:** `v2.1.0`
+- **Release:** https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.1.1
+- **PR:** https://github.com/iFlex-x/Flex-Manager/pull/2
+- **نسخه:** `v2.1.1`
 
 ## وضعیت اولیه‌ی ریپو (Audit)
 
@@ -81,7 +81,7 @@
 
 `npm run smoke:live` → بررسی سایت منتشرشده با Chrome
 
-- وجود `#root`، `data-app-version="v2.1.0"`، عنوان و ۸ کارت داشبورد.
+- وجود `#root`، `data-app-version="v2.1.1"`، عنوان و ۸ کارت داشبورد.
 - باز شدن مستقیم `/tools` و حفظ صفحه پس از reload.
 - رندر گنجینه‌ی API با ۱۲ سرویس‌دهنده و هشدار امنیتی.
 - کشوی موبایل، ریل تبلت و نبود overflow.

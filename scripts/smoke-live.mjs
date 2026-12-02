@@ -5,7 +5,7 @@ const base = (process.env.SMOKE_BASE_URL ?? 'https://iflex-x.github.io/Flex-Mana
   /\/?$/,
   '/',
 )
-const expectedVersion = process.env.SMOKE_VERSION ?? 'v2.1.0'
+const expectedVersion = process.env.SMOKE_VERSION ?? 'v2.1.1'
 const failures = []
 const checks = []
 
