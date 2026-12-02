@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Flex Manager — a unified workspace for managing AI developer tools, profiles and usage." />
+  <title>Flex Manager — AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Flex Manager home">
+        <span class="brand-mark"><i data-lucide="layers-3"></i></span>
+        <span>flex<span class="brand-light">manager</span><small>AI WORKSPACE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="tools">
+          <i data-lucide="blocks"></i><span>Tool Manager</span><b id="nav-tool-count">4</b>
+        </button>
+        <button class="nav-item" data-page="accounts">
+          <i data-lucide="users"></i><span>Accounts</span>
+        </button>
+        <button class="nav-item" data-page="workspaces">
+          <i data-lucide="briefcase-business"></i><span>Workspaces</span>
+        </button>
+        <button class="nav-item" data-page="usage">
+          <i data-lucide="chart-no-axes-combined"></i><span>Usage Monitor</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-page="activity">
+          <i data-lucide="activity"></i><span>Activity Log</span>
+        </button>
+        <button class="nav-item" data-page="backup">
+          <i data-lucide="database-backup"></i><span>Backup & Restore</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-icon"><i data-lucide="shield-check"></i></div>
+          <strong>Your workspace is local</strong>
+          <p>
+            Demo data stays in this browser. No credentials are collected.
+          </p>
+          <span class="secure-label"><span></span> LOCAL STORAGE ACTIVE</span>
+        </div>
+        <button class="nav-item" data-page="settings">
+          <i data-lucide="settings-2"></i><span>Settings</span>
+        </button>
+        <div class="profile-mini">
+          <div class="avatar">JD</div>
+          <div>
+            <strong>Jordan Davis</strong><small>Personal workspace</small>
+          </div>
+          <i data-lucide="chevrons-up-down"></i>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="breadcrumbs">
+          <span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumb-current">Overview</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-pill"><span></span> DEMO ENVIRONMENT</span>
+          <button class="icon-button" id="top-notifications" aria-label="Notifications">
+            <i data-lucide="bell"></i><em></em>
+          </button>
+          <div class="top-avatar">JD</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">MONDAY, NOVEMBER 30, 2026</div>
+            <h1>Good afternoon, Jordan <span>✦</span></h1>
+            <p>
+              Here’s what’s happening across your AI development workspace.
+            </p>
+          </div>
+          <button class="primary-button" data-action="add-tool">
+            <i data-lucide="plus"></i> Add a tool
+          </button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Connected tools</span><span class="stat-icon purple"><i data-lucide="blocks"></i></span>
+            </div>
+            <div class="stat-value" id="stat-tools">04</div>
+            <div class="stat-foot">
+              <span class="trend positive"><i data-lucide="trending-up"></i> +1 this month</span><span>Across
+                workspace</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Active profiles</span><span class="stat-icon blue"><i data-lucide="users"></i></span>
+            </div>
+            <div class="stat-value" id="stat-accounts">03</div>
+            <div class="stat-foot">
+              <span class="trend positive"><i data-lucide="check-circle-2"></i> All healthy</span><span>Personal &
+                team</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Monthly usage</span><span class="stat-icon orange"><i data-lucide="zap"></i></span>
+            </div>
+            <div class="stat-value">68.4<span class="stat-unit">%</span></div>
+            <div class="stat-foot">
+              <span class="trend warning"><i data-lucide="activity"></i> Moderate usage</span><span>Demo estimate</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Workspace health</span><span class="stat-icon green"><i data-lucide="heart-pulse"></i></span>
+            </div>
+            <div class="stat-value">Good</div>
+            <div class="stat-foot">
+              <span class="trend positive"><i data-lucide="shield-check"></i> No issues found</span><span>Last checked
+                just now</span>
+            </div>
+          </article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel usage-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Usage overview</h2>
+                <p>Estimated AI tool consumption</p>
+              </div>
+              <select id="usage-period" class="select-control">
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+              </select>
+            </div>
+            <div class="chart-wrap"><canvas id="overviewChart"></canvas></div>
+            <div class="chart-legend">
+              <span><i class="legend-dot violet"></i> AI requests</span><span><i class="legend-dot blue-dot"></i> Code
+                completions</span>
+            </div>
+          </article>
+          <article class="panel tools-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Your tools</h2>
+                <p>Workspace connections</p>
+              </div>
+              <button class="text-button" data-goto="tools">
+                View all <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+            <div id="dashboard-tools" class="compact-tool-list"></div>
+          </article>
+          <article class="panel activity-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Recent activity</h2>
+                <p>Latest workspace events</p>
+              </div>
+              <button class="text-button" data-goto="activity">
+                View log <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+            <div id="dashboard-activity" class="activity-list"></div>
+          </article>
+          <article class="panel quota-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Quota snapshot</h2>
+                <p>Usage by connected tool</p>
+              </div>
+              <button class="text-button" data-goto="usage">
+                Details <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+            <div id="quota-snapshot" class="quota-list"></div>
+          </article>
+        </div>
+        <div class="notice-bar">
+          <i data-lucide="info"></i><span><strong>Prototype notice:</strong> Usage figures and connection
+            statuses are sample data for demonstration purposes, not live
+            service integrations.</span><button id="notice-dismiss"><i data-lucide="x"></i></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-tools">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">WORKSPACE CONFIGURATION</div>
+            <h1>Tool Manager</h1>
+            <p>Keep your AI development tools organized in one place.</p>
+          </div>
+          <button class="primary-button" data-action="add-tool">
+            <i data-lucide="plus"></i> Add a tool
+          </button>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i><input id="tool-search" placeholder="Search tools..." />
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">
+              All tools</button><button class="filter-tab" data-filter="Connected">
+              Connected</button><button class="filter-tab" data-filter="Available">
+              Available
+            </button>
+          </div>
+        </div>
+        <div class="tool-grid" id="tool-grid"></div>
+      </section>
+
+      <section class="page" id="page-accounts">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">IDENTITY & PROFILES</div>
+            <h1>Account Manager</h1>
+            <p>
+              Organize your workspace profiles without storing passwords or
+              access tokens.
+            </p>
+          </div>
+          <button class="primary-button" data-action="add-account">
+            <i data-lucide="plus"></i> Add profile
+          </button>
+        </div>
+        <div class="callout">
+          <i data-lucide="lock-keyhole"></i><span><strong>Privacy first.</strong> This prototype stores profile
+            labels and metadata only. Never enter passwords, API keys, or
+            access tokens.</span>
+        </div>
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Workspace profiles</h2>
+              <p id="account-subtitle">3 profiles configured</p>
+            </div>
+            <div class="search-box small-search">
+              <i data-lucide="search"></i><input id="account-search" placeholder="Find profile..." />
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>PROFILE</th>
+                  <th>ASSOCIATED TOOL</th>
+                  <th>TYPE</th>
+                  <th>STATUS</th>
+                  <th>LAST USED</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="account-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-usage">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">PERFORMANCE & INSIGHTS</div>
+            <h1>Usage Monitor</h1>
+            <p>
+              Understand your consumption and keep an eye on estimated quotas.
+            </p>
+          </div>
+          <span class="range-label"><i data-lucide="calendar-days"></i> November 2026</span>
+        </div>
+        <div class="stats-grid usage-stats">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total requests</span><span class="stat-icon purple"><i data-lucide="send"></i></span>
+            </div>
+            <div class="stat-value">12,840</div>
+            <div class="stat-foot">
+              <span class="trend positive">+12.8%</span><span>vs. last month</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Code completions</span><span class="stat-icon blue"><i data-lucide="code-2"></i></span>
+            </div>
+            <div class="stat-value">3,420</div>
+            <div class="stat-foot">
+              <span class="trend positive">+8.2%</span><span>vs. last month</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Average daily use</span><span class="stat-icon orange"><i data-lucide="gauge"></i></span>
+            </div>
+            <div class="stat-value">428</div>
+            <div class="stat-foot">
+              <span>Requests per day</span><span>Estimated</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Quota remaining</span><span class="stat-icon green"><i data-lucide="battery-full"></i></span>
+            </div>
+            <div class="stat-value">31.6<span class="stat-unit">%</span></div>
+            <div class="stat-foot">
+              <span class="trend warning">Monitor usage</span><span>Combined estimate</span>
+            </div>
+          </article>
+        </div>
+        <div class="panel large-chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Consumption trends</h2>
+              <p>Daily activity across your connected tools</p>
+            </div>
+            <select id="usage-chart-period" class="select-control">
+              <option>Last 7 days</option>
+              <option selected>Last 30 days</option>
+            </select>
+          </div>
+          <div class="large-chart-wrap">
+            <canvas id="usageChart"></canvas>
+          </div>
+        </div>
+        <div class="panel quota-detail-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Quota by tool</h2>
+              <p>Illustrative monthly allocation</p>
+            </div>
+            <span class="sample-label">SAMPLE DATA</span>
+          </div>
+          <div id="usage-quota-list" class="quota-detail-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-activity">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">WORKSPACE HISTORY</div>
+            <h1>Activity Log</h1>
+            <p>A transparent timeline of changes made in your workspace.</p>
+          </div>
+          <button class="secondary-button" id="clear-activity">
+            <i data-lucide="trash-2"></i> Clear log
+          </button>
+        </div>
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent events</h2>
+              <p>Actions recorded in this browser</p>
+            </div>
+            <span class="sample-label">LOCAL HISTORY</span>
+          </div>
+          <div id="full-activity" class="full-activity-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-backup">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">DATA PORTABILITY</div>
+            <h1>Backup & Restore</h1>
+            <p>
+              Export your Flex Manager workspace or restore it from a backup
+              file.
+            </p>
+          </div>
+        </div>
+        <div class="backup-grid">
+          <article class="panel backup-card">
+            <div class="backup-illustration purple-bg">
+              <i data-lucide="file-json-2"></i>
+            </div>
+            <h2>Export workspace</h2>
+            <p>
+              Download your tools, profile metadata and preferences as a JSON
+              backup file.
+            </p>
+            <div class="backup-includes">
+              <span><i data-lucide="check"></i> Connected tools</span><span><i data-lucide="check"></i> Profile
+                metadata</span><span><i data-lucide="check"></i> Workspace preferences</span>
+            </div>
+            <button class="primary-button full-button" id="export-backup">
+              <i data-lucide="download"></i> Download backup
+            </button>
+          </article>
+          <article class="panel backup-card">
+            <div class="backup-illustration blue-bg">
+              <i data-lucide="folder-up"></i>
+            </div>
+            <h2>Restore workspace</h2>
+            <p>
+              Import a previously exported JSON file to restore your workspace
+              configuration.
+            </p>
+            <div class="drop-zone" id="drop-zone">
+              <i data-lucide="upload-cloud"></i><strong>Choose a backup file</strong><span>JSON files only · Max 2
+                MB</span><input type="file" id="restore-file" accept=".json,application/json" hidden />
+            </div>
+            <div class="restore-warning">
+              <i data-lucide="alert-circle"></i> Restoring replaces your
+              current tools and profiles.
+            </div>
+          </article>
+        </div>
+        <div class="notice-bar">
+          <i data-lucide="shield-check"></i><span>Backups contain demonstration metadata only. Credentials and
+            secret keys are never included.</span>
+        </div>
+      </section>
+
+      <section class="page" id="page-workspaces">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">WORKSPACE MANAGEMENT</div>
+            <h1>My Workspaces</h1>
+            <p>Create and manage separate development environments.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom: 20px">
+          <h2>Create New Workspace</h2>
+
+          <div style="display: flex; gap: 10px; margin-top: 15px">
+            <input id="new-workspace-name" placeholder="Workspace name..." class="setting-input" />
+
+            <button class="primary-button" id="create-workspace">
+              <i data-lucide="plus"></i>
+              Create Workspace
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-grid" id="workspace-grid"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">PREFERENCES</div>
+            <h1>Settings</h1>
+            <p>Manage your local workspace preferences.</p>
+          </div>
+        </div>
+        <div class="panel settings-panel">
+          <div class="setting-row">
+            <div>
+              <strong>Workspace name</strong>
+              <p>Label used for this local workspace.</p>
+            </div>
+            <input class="setting-input" id="workspace-name" value="Personal workspace" />
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Demo notifications</strong>
+              <p>Show in-app confirmations for workspace actions.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="notifications-toggle" checked /><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Reset demo data</strong>
+              <p>Restore the original sample tools and profiles.</p>
+            </div>
+            <button class="danger-button" id="reset-data">
+              Reset workspace
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 Flex Manager</span><span>Built for a better AI workflow <i
+            data-lucide="sparkles"></i></span><span>Prototype v1.0.0</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">WORKSPACE ACTION</div>
+          <h2 id="modal-title">Add a tool</h2>
+        </div>
+        <button class="icon-button" id="modal-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="modal-form">
+        <div id="modal-fields"></div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="modal-cancel">
+            Cancel</button><button type="submit" class="primary-button" id="modal-submit">
+            Save changes <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
