@@ -1,167 +1,94 @@
-# Flex Manager
+# Flex Manager — ردیاب سهمیه و ابزارهای هوش مصنوعی
 
-**A Unified Dashboard for Managing AI Development Tools**
+داشبورد **local-first** برای مدیریت ابزارها، اکانت‌ها و مصرف هوش مصنوعی؛ با رابط دوزبانه (فارسی/انگلیسی)، پشتیبانی کامل RTL و طراحی واکنش‌گرا.
 
----
+[![Live](https://img.shields.io/badge/live-iflex--x.github.io%2FFlex--Manager-22c55e)](https://iflex-x.github.io/Flex-Manager/)
+[![Release](https://img.shields.io/badge/release-v2.0.0-3b82f6)](https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.0.0)
+[![License](https://img.shields.io/badge/branch-v2-8b5cf6)](https://github.com/iFlex-x/Flex-Manager/tree/v2)
 
-## 1. Project Information
+## لینک‌ها
 
-- **Project Name:** Flex Manager
-- **Project Type:** Web Application
-- **Student Name:** [محمد مهدی جوهری فرد]
-- **Student ID:** [04121129705048]
-- **GitHub Repository:** https://github.com/iFlex-x/Flex-Manager
-- **Demo:** https://iflex-x.github.io/Flex-Manager/
+- **نسخه‌ی زنده:** https://iflex-x.github.io/Flex-Manager/
+- **ریپازیتوری:** https://github.com/iFlex-x/Flex-Manager
+- **Release:** https://github.com/iFlex-x/Flex-Manager/releases/tag/v2.0.0
+- **نسخه‌ی قبلی:** تگ `v1.0-demo` و پوشه‌ی `legacy/` دست‌نخورده باقی مانده‌اند.
 
-## 2. Project Overview
+## اسکرین‌شات‌ها
 
-Flex Manager is a web-based application designed to provide a centralized environment for managing AI-powered development tools, accounts, profiles, and workspaces.
+![داشبورد در حالت تیره](docs/screenshots/dashboard-desktop.png)
 
-The main goal is to help developers organize their development tools and related information through a single, easy-to-use dashboard.
+| فارسی (RTL) | موبایل |
+| --- | --- |
+| ![داشبورد فارسی](docs/screenshots/dashboard-fa.png) | ![داشبورد موبایل](docs/screenshots/dashboard-mobile.png) |
 
-## 3. Problem Statement
+## امکانات
 
-Developers often use multiple development environments and AI-powered coding tools. Managing these tools, accounts, profiles, and workspaces separately can become complicated and time-consuming.
+- **داشبورد:** ۸ کارت آماری، نمودار مصرف ۱۴ روزه، ابزارهای برتر، دسترسی سریع، دسته‌بندی ابزارها، فعالیت اخیر و اعلان‌ها.
+- **فضای کاری (Workspace):** ساخت، تغییر نام، جابه‌جایی بین فضاها و حذف با تأیید؛ همه‌ی ابزارها/اکانت‌ها/مصرف‌ها داخل فضای فعال ذخیره می‌شوند.
+- **ابزارها:** افزودن، ویرایش، حذف، اتصال/قطع اتصال، جست‌وجو، فیلتر دسته و مرتب‌سازی.
+- **اکانت‌ها:** سهمیه‌ی کل/مصرف‌شده، واحد سهمیه، نوع محدودیت، تاریخ بازنشانی، وضعیت رنگی (سالم تا تمام‌شده) و پیش‌بینی اتمام.
+- **مصرف:** ثبت سشن با مدت زمان و مقدار مصرف، ویرایش/حذف، فیلتر و خروجی CSV.
+- **اعلان‌ها:** کم‌بودن سهمیه، قطع/وصل ابزار و رویدادهای اخیر؛ علامت‌گذاری خوانده‌شده و «خواندن همه».
+- **پشتیبان‌گیری:** خروجی JSON، ورود فایل پشتیبان، بازنشانی داده به نمونه‌ی اولیه.
+- **تنظیمات:** نام و نقش پروفایل، زبان (EN/FA)، تم (Dark/Light/System) و واحد پیش‌فرض سهمیه.
+- **دوزبانه و RTL:** همه‌ی متن‌ها با دیکشنری کامل انگلیسی/فارسی؛ اعداد و تاریخ‌ها با `Intl` بومی‌سازی می‌شوند.
+- **واکنش‌گرا:** سایدبار کامل در دسکتاپ، ریل در تبلت، کشوی موبایل و تبدیل جدول‌ها به کارت در موبایل.
 
-Flex Manager addresses this problem by providing a unified interface where users can organize their tools, manage related information, and view usage statistics.
+## اجرا
 
-## 4. Target Users
+```bash
+npm install
+npm run dev      # توسعه
+npm run build    # خروجی تولید در dist/
+npm run preview  # پیش‌نمایش build (با base پروژه)
+```
 
-Flex Manager is designed for:
+## تست
 
-- Software developers
-- Programming students
-- AI development tool users
-- Independent developers
-- Development teams
+```bash
+npm run test:unit   # ۲۴ تست واحد: quota، رنگ مصرف، i18n، مهاجرت داده
+npm run test:e2e    # ۱۱ سناریوی Playwright روی Chrome
+npm run test        # هر دو
+npm run lint        # oxlint
+npm run smoke:live  # بررسی نسخه‌ی منتشرشده روی GitHub Pages
+```
 
-## 5. Main Features
+تست‌های E2E شامل CRUD ابزار/اکانت/فضای کاری/مصرف، جست‌وجو و فیلتر، خروجی CSV/JSON، ورود فایل خراب، بازنشانی، تغییر زبان/تم، اعلان‌ها، پایداری پس از reload و چیدمان موبایل/تبلت/دسکتاپ است.
 
-### Dashboard
-Provides an overview of tools, accounts, workspaces, and usage information.
+`smoke:live` نسخه‌ی زنده را با Chrome باز می‌کند و وجود React، `data-app-version`، ۸ کارت داشبورد، مسیر مستقیم `/tools`، reload، کشوی موبایل، ریل تبلت و نبود خطای صفحه/منابع را بررسی می‌کند. برای بررسی ماتریس کامل عرض‌ها و RTL، ابتدا `npm run dev` را اجرا و سپس در ترمینال دیگری `npm run audit:responsive` را اجرا کنید.
 
-### Tool Manager
-Allows users to add, edit, view, and delete development tools.
+## داده و بک‌اند
 
-### Account Manager
-Helps users organize their development accounts and profiles.
+> **بک‌اند و دیتابیس واقعی وجود ندارد.** این نسخه کاملاً local-first است و هیچ درخواستی به سرور نمی‌فرستد.
 
-### Workspace Manager
-Allows users to create and manage development workspaces.
+- داده در `localStorage` با کلید `flex-manager:data:v2` ذخیره می‌شود.
+- داده‌ی نسخه‌ی ۱ به‌صورت خودکار به ساختار نسخه‌ی ۲ مهاجرت می‌شود (کلید قدیمی: `flex-manager:data:v1`).
+- سهمیه‌ها دستی وارد می‌شوند؛ اتصال مستقیم به API سرویس‌ها یا خواندن کلید/توکن وجود ندارد.
+- داده بین مرورگرها/دستگاه‌ها همگام نمی‌شود؛ برای انتقال از «پشتیبان‌گیری → خروجی JSON» استفاده کنید.
+- هیچ secret یا کلید API در فرانت‌اند قرار ندارد.
 
-### Usage Monitor
-Displays usage statistics and visual charts.
+## معماری
 
-### Activity Log
-Provides a record of application activities.
+```text
+src/
+  app/         روتر سبک، context و قرارداد API برنامه
+  core/        منطق خالص: انواع داده، providerها، quota، رنگ، مشتق‌ها، قالب‌بندی
+  data/        داده‌ی نمونه‌ی اولیه (فقط وقتی localStorage خالی است)
+  i18n/        دیکشنری کامل EN/FA و جایگزینی placeholderها
+  platform/    localStorage، مهاجرت v1→v2، پشتیبان‌گیری و ترجیحات
+  components/  کامپوننت‌های مشترک (Modal، Chart، Donut، Panel، Sidebar، ...)
+  dialogs/     دیالوگ‌های ابزار، اکانت، مصرف و فضای کاری
+  pages/       داشبورد، ابزارها، اکانت‌ها، فضاها، مصرف، فعالیت، پشتیبان، تنظیمات
+scripts/       ساخت fallback، smoke test نسخه‌ی زنده و ابزار بررسی واکنش‌گرایی/اسکرین‌شات
+tests/         تست‌های واحد (Vitest) و E2E (Playwright)
+```
 
-### Backup and Restore
-Allows users to export and restore application data.
+منطق داده و ذخیره‌سازی از UI جدا است تا در آینده بتوان لایه‌ی پلتفرم را برای نسخه‌ی دسکتاپ (Electron/Tauri) جایگزین کرد. نسخه‌ی دسکتاپ فعلاً خارج از محدوده است.
 
-### Settings
-Provides application preferences and configuration options.
+## استقرار
 
-## 6. MVP Features
-
-The initial version focuses on the following core features:
-
-- Dashboard overview
-- Development tool management
-- Account and profile management
-- Usage monitoring
-
-Additional modules provide supporting functionality and improve the overall user experience.
-
-## 7. Technologies and Tools
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Interface design and styling |
-| JavaScript | Application logic and interactions |
-| LocalStorage | Local data persistence |
-| Chart.js | Data visualization |
-| Lucide Icons | Interface icons |
-| Visual Studio Code | Development environment |
-| Git | Version control |
-| GitHub | Source code hosting |
-
-## 8. Screenshots
-
-The following screenshots demonstrate the main interfaces of Flex Manager.
-
-### Dashboard
-![Dashboard](designs/Dashboard.png)
-
-### Tool Manager
-![Tool Manager](designs/Tool%20manager.png)
-
-### Account Manager
-![Account Manager](designs/Accounts.png)
-
-### Usage Monitor
-![Usage Monitor](designs/Usage%20Monitor.png)
-
-### Workspace Manager
-![Workspace Manager](designs/WorkSpace.png)
-
-
-## 9. Demo and Installation
-
-### Online Demo
-
-The application can be accessed through GitHub Pages:
-
-https://iflex-x.github.io/Flex-Manager/
-
-### Run Locally
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/iFlex-x/Flex-Manager.git
-   ```
-
-2. Open the project folder.
-
-3. Open `index.html` in a web browser.
-
-4. Alternatively, use the Live Server extension in Visual Studio Code.
-
-No additional package installation is required for the current prototype.
-
-## 10. Data Storage
-
-The current prototype uses the browser's LocalStorage to save application data.
-
-This means that data is stored locally in the user's browser rather than in a remote database.
-
-## 11. Project Limitations
-
-- No backend server or remote database.
-- No real-time integration with external development tools.
-- Usage statistics are demonstration data.
-- No multi-device synchronization.
-- Account management stores organizational information and does not provide external account authentication.
-
-## 12. Future Improvements
-
-Possible future developments include:
-
-- Backend and database integration.
-- Real-time usage monitoring.
-- Integration with external development tool APIs.
-- User authentication and authorization.
-- Cloud synchronization.
-- Improved responsive design.
-- Desktop application support.
-
-## 13. Project Status
-
-Flex Manager is currently an academic prototype developed as a university software engineering project.
-
----
-
-**GitHub Repository:** https://github.com/iFlex-x/Flex-Manager
-
-**Demo:** https://iflex-x.github.io/Flex-Manager/
+- `main` نسخه‌ی جاری (همین v2) و شاخه‌ی اصلی پروژه است.
+- `v2` شاخه‌ی توسعه‌ی این بازنویسی است و از طریق PR #1 در `main` ادغام شده است.
+- شاخه‌ی `gh-pages` فقط خروجی build را برای GitHub Pages نگه می‌دارد.
+- `legacy/` و تگ `v1.0-demo` دموی قدیمی را دست‌نخورده نگه می‌دارند.
+- `base` در `vite.config.ts` برابر `/Flex-Manager/` است و `dist/404.html` برای مسیرهای مستقیم SPA ساخته می‌شود.

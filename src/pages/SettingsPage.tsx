@@ -1,0 +1,213 @@
+import { useState } from 'react'
+import {
+  DatabaseBackup,
+  ExternalLink,
+  Info,
+  Languages,
+  Monitor,
+  Moon,
+  Sun,
+  UserRound,
+} from 'lucide-react'
+import { useApp } from '../app/context'
+import { REPO_URL, RELEASE_URL } from '../core/links'
+import { APP_VERSION } from '../core/version'
+import type { QuotaUnit } from '../core/types'
+import type { ThemeMode } from '../platform/preferences'
+import PageHeader from '../components/PageHeader'
+import Panel from '../components/Panel'
+
+const UNITS: QuotaUnit[] = ['tokens', 'messages', 'requests', 'credits', 'usd', 'days']
+const THEMES: { id: ThemeMode; icon: typeof Sun; key: 'themeSystem' | 'themeLight' | 'themeDark' }[] = [
+  { id: 'system', icon: Monitor, key: 'themeSystem' },
+  { id: 'light', icon: Sun, key: 'themeLight' },
+  { id: 'dark', icon: Moon, key: 'themeDark' },
+]
+
+export default function SettingsPage() {
+  const {
+    data,
+    t,
+    lang,
+    theme,
+    defaultUnit,
+    setLanguage,
+    setTheme,
+    setDefaultUnit,
+    updateProfile,
+    notify,
+    navigate,
+  } = useApp()
+  const [name, setName] = useState(data.profile.name)
+  const [role, setRole] = useState(data.profile.role)
+
+  function saveProfile(event: React.FormEvent) {
+    event.preventDefault()
+    if (!name.trim()) return
+    updateProfile({ name: name.trim(), role: role.trim() })
+    notify(t.saved)
+  }
+
+  return (
+    <div>
+      <PageHeader title={t.settingsTitle} subtitle={t.settingsSubtitle} />
+
+      <div className="settings-grid">
+        <Panel title={t.profile} action={<UserRound size={16} className="panel-icon" aria-hidden="true" />}>
+          <form className="settings-form" onSubmit={saveProfile}>
+            <div className="profile-preview">
+              <span className="avatar avatar-lg" aria-hidden="true">
+                {name.trim().charAt(0) || 'F'}
+              </span>
+              <div>
+                <strong>{name.trim() || t.displayName}</strong>
+                <span>{role.trim() || t.role}</span>
+              </div>
+            </div>
+            <div className="form-grid">
+              <div className="field">
+                <label htmlFor="settings-name">{t.displayName}</label>
+                <input
+                  id="settings-name"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  required
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="settings-role">{t.role}</label>
+                <input
+                  id="settings-role"
+                  value={role}
+                  onChange={(event) => setRole(event.target.value)}
+                />
+              </div>
+            </div>
+            <div className="settings-form-actions">
+              <button type="submit" className="btn btn-primary">
+                {t.saveChanges}
+              </button>
+            </div>
+          </form>
+        </Panel>
+
+        <Panel
+          title={t.preferences}
+          subtitle={t.preferencesSaved}
+          action={<Languages size={16} className="panel-icon" aria-hidden="true" />}
+        >
+          <div className="setting-block">
+            <div className="setting-label">
+              <strong>{t.language}</strong>
+            </div>
+            <div className="segmented" role="group" aria-label={t.language}>
+              <button
+                type="button"
+                className={lang === 'en' ? 'is-active' : ''}
+                aria-pressed={lang === 'en'}
+                onClick={() => setLanguage('en')}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                className={lang === 'fa' ? 'is-active' : ''}
+                aria-pressed={lang === 'fa'}
+                onClick={() => setLanguage('fa')}
+              >
+                فارسی
+              </button>
+            </div>
+          </div>
+
+          <div className="setting-block">
+            <div className="setting-label">
+              <strong>{t.theme}</strong>
+            </div>
+            <div className="segmented segmented-icons" role="group" aria-label={t.theme}>
+              {THEMES.map((item) => {
+                const Icon = item.icon
+                return (
+                  <button
+                    type="button"
+                    key={item.id}
+                    className={theme === item.id ? 'is-active' : ''}
+                    aria-pressed={theme === item.id}
+                    onClick={() => setTheme(item.id)}
+                  >
+                    <Icon size={14} aria-hidden="true" />
+                    {t[item.key]}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="setting-block">
+            <div className="setting-label">
+              <strong>{t.defaultUnit}</strong>
+              <span>{t.defaultUnitHint}</span>
+            </div>
+            <select
+              value={defaultUnit}
+              onChange={(event) => setDefaultUnit(event.target.value as QuotaUnit)}
+              aria-label={t.defaultUnit}
+            >
+              {UNITS.map((unit) => (
+                <option key={unit} value={unit}>
+                  {t.units[unit]}
+                </option>
+              ))}
+            </select>
+          </div>
+        </Panel>
+
+        <Panel title={t.dataSection} action={<DatabaseBackup size={16} className="panel-icon" aria-hidden="true" />}>
+          <div className="data-link">
+            <p>{t.localOnlyNote}</p>
+            <button type="button" className="btn btn-ghost" onClick={() => navigate('backup')}>
+              <DatabaseBackup size={15} aria-hidden="true" />
+              {t.backupLink}
+            </button>
+          </div>
+        </Panel>
+
+        <Panel title={t.about} action={<Info size={16} className="panel-icon" aria-hidden="true" />}>
+          <div className="about-block">
+            <p>{t.aboutText}</p>
+            <dl className="about-list">
+              <div>
+                <dt>{t.version}</dt>
+                <dd dir="ltr">{APP_VERSION}</dd>
+              </div>
+              <div>
+                <dt>{t.localFirst}</dt>
+                <dd>{t.noBackend}</dd>
+              </div>
+              <div>
+                <dt>{t.repository}</dt>
+                <dd>
+                  <a href={REPO_URL} target="_blank" rel="noreferrer noopener">
+                    iFlex-x/Flex-Manager
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>{t.release}</dt>
+                <dd>
+                  <a href={RELEASE_URL} target="_blank" rel="noreferrer noopener">
+                    {APP_VERSION}
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </Panel>
+      </div>
+
+      <p className="page-footnote">{t.footerNote}</p>
+    </div>
+  )
+}
