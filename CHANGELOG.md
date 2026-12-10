@@ -2,6 +2,20 @@
 
 All notable changes to Flex Manager are documented here.
 
+## [2.2.0] — 2026-12-10
+
+### Added
+
+- Expanded the API-key vault from 12 to **86 providers**, importing 74 additional services from the Free-LLM Router catalog (Google AI Studio, Cohere, Requesty, Runcrate, Hanzo AI, LLM.kiwi, AI Horde, Aion Labs, Plugsky, UncensoredLabs, Cloudflare Workers AI, NVIDIA NIM, Kilo AI Gateway, OVH AI, Vercel AI Gateway, Z.AI, ModelScope, FreeInference, Zhipu BigModel, Pollinations.ai, AIHubMix, LLMTR, OrcaRouter, MegaNova AI, Scaleway, Inferbase, NLP Cloud, BazaarLink, Token Harbor, AMD Radeon Cloud, Kado, Fireworks AI, CheapLLM, Routeway, Zro, Kiosapi.id, Qwen Alibaba, Gonka Broker, Moark, SEA-LION, Hyperbolic, SimpleLLM, OpenTyphoon, Cerebras, Baseten, Mixlayer, Inpherio, Regolo.ai, Sail Research, iFlytek Spark Lite, SenseNova, Friendli AI, Dahl Inference, HPC-AI, AxForge, VLM Run, Jina AI, Sarvam AI, Inception Labs, Nous Portal, Hetzner, Volcengine Ark, and more).
+- Search box in the API-key vault that filters by provider name, short code, or id.
+- Every provider keeps its official key URL and browser-direct test endpoint.
+
+### Changed
+
+- The 12 curated providers stay first in the vault; the rest are sorted alphabetically.
+- E2E and responsive-audit expectations updated to 86 cards.
+- Version bumped to `v2.2.0`.
+
 ## [2.1.2] — 2026-12-03
 
 ### Added
