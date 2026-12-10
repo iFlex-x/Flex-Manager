@@ -160,7 +160,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'balance',
     website: 'https://deepinfra.com',
     api: {
-      keyUrl: 'https://deepinfra.com/dashboard/api_keys',
+      keyUrl: 'https://deepinfra.com/dash/keys',
       testUrl: 'https://api.deepinfra.com/v1/openai/models',
       freeTier: 'trialCredits',
     },
@@ -265,7 +265,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://agnes-ai.com',
     api: {
-      keyUrl: 'https://free-llm.com/provider/agnes-ai',
+      keyUrl: 'https://agnes-ai.com',
       testUrl: 'https://apihub.agnes-ai.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -280,7 +280,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://aihorde.net',
     api: {
-      keyUrl: 'https://free-llm.com/provider/ai-horde',
+      keyUrl: 'https://aihorde.net',
       testUrl: 'https://oai.aihorde.net/v1/models',
       freeTier: 'freeModels',
     },
@@ -295,7 +295,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://aihubmix.com',
     api: {
-      keyUrl: 'https://free-llm.com/provider/aihubmix',
+      keyUrl: 'https://aihubmix.com',
       testUrl: 'https://aihubmix.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -310,7 +310,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.aionlabs.ai/pricing/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/aion-labs',
+      keyUrl: 'https://www.aionlabs.ai',
       testUrl: 'https://api.aionlabs.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -325,7 +325,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://developer.amd.com.cn/radeon/tokenfactory',
     api: {
-      keyUrl: 'https://free-llm.com/provider/amd-radeon-cloud-china',
+      keyUrl: 'https://developer.amd.com.cn/radeon/tokenfactory',
       testUrl: 'https://developer.amd.com.cn/radeon/api/v1/models',
       freeTier: 'freeModels',
     },
@@ -340,7 +340,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://developer.amd.com/member-perks/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/amd-token-lab',
+      keyUrl: 'https://developer.amd.com',
       testUrl: 'https://api.tokenlab.amd.com/v1/models',
       freeTier: 'trialCredits',
     },
@@ -355,7 +355,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://axforge.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/axforge',
+      keyUrl: 'https://axforge.ai',
       testUrl: 'https://api.axforge.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -370,7 +370,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.baseten.co/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/baseten',
+      keyUrl: 'https://www.baseten.co',
       testUrl: 'https://inference.baseten.co/v1/models',
       freeTier: 'trialCredits',
     },
@@ -385,7 +385,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://bazaarlink.ai/free',
     api: {
-      keyUrl: 'https://free-llm.com/provider/bazaarlink',
+      keyUrl: 'https://bazaarlink.ai',
       testUrl: 'https://api.bazaarlink.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -400,7 +400,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.bytez.com/model-api/docs/billing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/bytez',
+      keyUrl: 'https://docs.bytez.com',
       testUrl: 'https://api.bytez.com/models/v2/openai/v1/models',
       freeTier: 'freeModels',
     },
@@ -415,7 +415,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://cerebras.ai/inference',
     api: {
-      keyUrl: 'https://free-llm.com/provider/cerebras',
+      keyUrl: 'https://cerebras.ai',
       testUrl: 'https://api.cerebras.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -430,7 +430,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.cerebrium.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/cerebrium',
+      keyUrl: 'https://www.cerebrium.ai',
       testUrl: 'https://api.cortex.cerebrium.ai/v4/models',
       freeTier: 'trialCredits',
     },
@@ -445,7 +445,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://cheapllm.shop/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/cheapllm',
+      keyUrl: 'https://cheapllm.shop',
       testUrl: 'https://cheapllm.shop/v1/models',
       freeTier: 'freeModels',
     },
@@ -460,7 +460,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://dash.cloudflare.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/cloudflare-workers-ai',
+      keyUrl: 'https://dash.cloudflare.com',
       testUrl: 'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -475,7 +475,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://cohere.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/cohere',
+      keyUrl: 'https://dashboard.cohere.com/api-keys',
       testUrl: 'https://api.cohere.ai/compatibility/v1/models',
       freeTier: 'freeModels',
     },
@@ -490,7 +490,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://inference.dahl.global/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/dahl-inference',
+      keyUrl: 'https://inference.dahl.global',
       testUrl: 'https://inference.dahl.global/v1/models',
       freeTier: 'trialCredits',
     },
@@ -505,7 +505,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://fireworks.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/fireworks-ai',
+      keyUrl: 'https://fireworks.ai',
       testUrl: 'https://api.fireworks.ai/inference/v1/models',
       freeTier: 'trialCredits',
     },
@@ -520,7 +520,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://freeinference.org',
     api: {
-      keyUrl: 'https://free-llm.com/provider/freeinference',
+      keyUrl: 'https://freeinference.org',
       testUrl: 'https://freeinference.org/v1/models',
       freeTier: 'freeModels',
     },
@@ -535,7 +535,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://friendli.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/friendli-ai',
+      keyUrl: 'https://friendli.ai',
       testUrl: 'https://inference.friendli.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -550,7 +550,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://gonkabroker.com',
     api: {
-      keyUrl: 'https://free-llm.com/provider/gonka-broker',
+      keyUrl: 'https://gonkabroker.com',
       testUrl: 'https://proxy.gonkabroker.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -565,7 +565,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://aistudio.google.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/google-ai-studio',
+      keyUrl: 'https://aistudio.google.com',
       testUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/models',
       freeTier: 'freeModels',
     },
@@ -580,7 +580,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview',
     api: {
-      keyUrl: 'https://free-llm.com/provider/vertex-ai-express',
+      keyUrl: 'https://console.cloud.google.com',
       testUrl: 'https://aiplatform.googleapis.com/v1/publishers/google/models/MODEL_ID:generateContent/models',
       freeTier: 'trialCredits',
     },
@@ -595,7 +595,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://console.groq.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/groq-cloud',
+      keyUrl: 'https://console.groq.com/keys',
       testUrl: 'https://api.groq.com/openai/v1/models',
       freeTier: 'freeModels',
     },
@@ -610,7 +610,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://hanzo.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/hanzo',
+      keyUrl: 'https://hanzo.ai',
       testUrl: 'https://api.hanzo.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -625,7 +625,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://experiments.hetzner.com/inference',
     api: {
-      keyUrl: 'https://free-llm.com/provider/hetzner-inference',
+      keyUrl: 'https://experiments.hetzner.com/inference',
       testUrl: 'https://inference.hetzner.com/api/v1/models',
       freeTier: 'freeModels',
     },
@@ -640,7 +640,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.hpc-ai.com/model-apis',
     api: {
-      keyUrl: 'https://free-llm.com/provider/hpc-ai',
+      keyUrl: 'https://www.hpc-ai.com',
       testUrl: 'https://api.hpc-ai.com/inference/v1/models',
       freeTier: 'trialCredits',
     },
@@ -655,7 +655,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://app.hyperbolic.xyz/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/hyperbolic',
+      keyUrl: 'https://app.hyperbolic.xyz',
       testUrl: 'https://api.hyperbolic.ai/inference/v1/models',
       freeTier: 'trialCredits',
     },
@@ -670,7 +670,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.ibm.com/products/watsonx-ai/pricing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/ibm-watsonx',
+      keyUrl: 'https://www.ibm.com/products/watsonx-ai',
       testUrl: 'https://us-south.ml.cloud.ibm.com/ml/v1/text/chat?version=2025-02-11/models',
       freeTier: 'freeModels',
     },
@@ -685,7 +685,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.xfyun.cn/doc/spark/HTTP调用文档.html',
     api: {
-      keyUrl: 'https://free-llm.com/provider/iflytek-spark',
+      keyUrl: 'https://www.xfyun.cn',
       testUrl: 'https://spark-api-open.xf-yun.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -700,7 +700,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.inceptionlabs.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/inception-labs',
+      keyUrl: 'https://www.inceptionlabs.ai',
       testUrl: 'https://api.inceptionlabs.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -715,7 +715,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://inferbase.ai',
     api: {
-      keyUrl: 'https://free-llm.com/provider/inferbase',
+      keyUrl: 'https://inferbase.ai',
       testUrl: 'https://api.inferbase.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -730,7 +730,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://inpherio.co.uk/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/inpherio',
+      keyUrl: 'https://inpherio.co.uk',
       testUrl: 'https://inpherio.co.uk/v1/models',
       freeTier: 'freeModels',
     },
@@ -745,7 +745,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://jina.ai/embeddings/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/jina-ai',
+      keyUrl: 'https://jina.ai',
       testUrl: 'https://api.jina.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -760,7 +760,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://kado.so/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/kado',
+      keyUrl: 'https://kado.so',
       testUrl: 'https://api.kado.so/v1/models',
       freeTier: 'freeModels',
     },
@@ -775,7 +775,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://kilo.ai/gateway',
     api: {
-      keyUrl: 'https://free-llm.com/provider/kilo-gateway',
+      keyUrl: 'https://kilo.ai/gateway',
       testUrl: 'https://ai-gateway.kilo.ai/api/v1/models',
       freeTier: 'freeModels',
     },
@@ -790,7 +790,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://kiosapi.id/pricing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/kiosapi',
+      keyUrl: 'https://kiosapi.id',
       testUrl: 'https://api.kiosapi.id/v1/models',
       freeTier: 'freeModels',
     },
@@ -805,7 +805,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://llm.kiwi/pricing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/llm-kiwi',
+      keyUrl: 'https://llm.kiwi',
       testUrl: 'https://api.llm.kiwi/v1/models',
       freeTier: 'freeModels',
     },
@@ -820,7 +820,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://llmtr.com/en/terms',
     api: {
-      keyUrl: 'https://free-llm.com/provider/llmtr',
+      keyUrl: 'https://llmtr.com',
       testUrl: 'https://llmtr.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -835,7 +835,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.meganova.ai/tiers',
     api: {
-      keyUrl: 'https://free-llm.com/provider/meganova',
+      keyUrl: 'https://meganova.ai',
       testUrl: 'https://api.meganova.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -850,7 +850,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.mixlayer.com/credits-and-limits',
     api: {
-      keyUrl: 'https://free-llm.com/provider/mixlayer',
+      keyUrl: 'https://mixlayer.ai',
       testUrl: 'https://models.mixlayer.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -865,7 +865,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://moark.com/docs/FAQ',
     api: {
-      keyUrl: 'https://free-llm.com/provider/moark',
+      keyUrl: 'https://moark.com',
       testUrl: 'https://api.moark.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -880,7 +880,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://modelscope.cn',
     api: {
-      keyUrl: 'https://free-llm.com/provider/modelscope',
+      keyUrl: 'https://modelscope.cn',
       testUrl: 'https://api-inference.modelscope.cn/v1/models',
       freeTier: 'freeModels',
     },
@@ -895,7 +895,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://nlpcloud.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/nlp-cloud',
+      keyUrl: 'https://nlpcloud.com',
       testUrl: 'https://api.nlpcloud.io/v1/models',
       freeTier: 'freeModels',
     },
@@ -910,7 +910,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://portal.nousresearch.com',
     api: {
-      keyUrl: 'https://free-llm.com/provider/nous-portal',
+      keyUrl: 'https://portal.nousresearch.com',
       testUrl: 'https://inference-api.nousresearch.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -925,7 +925,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://novita.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/novita-ai',
+      keyUrl: 'https://novita.ai',
       testUrl: 'https://api.novita.ai/v3/openai/models',
       freeTier: 'trialCredits',
     },
@@ -940,7 +940,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://build.nvidia.com/explore/discover',
     api: {
-      keyUrl: 'https://free-llm.com/provider/nvidia-nim',
+      keyUrl: 'https://build.nvidia.com',
       testUrl: 'https://integrate.api.nvidia.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -955,7 +955,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://opentyphoon.ai',
     api: {
-      keyUrl: 'https://free-llm.com/provider/opentyphoon',
+      keyUrl: 'https://opentyphoon.ai',
       testUrl: 'https://api.opentyphoon.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -970,7 +970,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.orcarouter.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/orcarouter',
+      keyUrl: 'https://www.orcarouter.ai',
       testUrl: 'https://api.orcarouter.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -985,7 +985,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://endpoints.ai.cloud.ovh.net/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/ovh-ai',
+      keyUrl: 'https://endpoints.ai.cloud.ovh.net',
       testUrl: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models',
       freeTier: 'freeModels',
     },
@@ -1000,7 +1000,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://plugsky.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/plugsky',
+      keyUrl: 'https://plugsky.com',
       testUrl: 'https://api.plugsky.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -1015,7 +1015,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://pollinations.ai',
     api: {
-      keyUrl: 'https://free-llm.com/provider/pollinations-ai',
+      keyUrl: 'https://pollinations.ai',
       testUrl: 'https://gen.pollinations.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -1030,7 +1030,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://bailian.console.alibabacloud.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/qwen-alibaba',
+      keyUrl: 'https://bailian.console.alibabacloud.com',
       testUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1043,9 +1043,9 @@ export const PROVIDERS: ProviderDef[] = [
     supportsApi: true,
     defaultUnit: 'requests',
     defaultLimitKind: 'daily',
-    website: 'https://regolo.ai',
+    website: 'https://docs.regolo.ai',
     api: {
-      keyUrl: 'https://free-llm.com/provider/regolo-ai',
+      keyUrl: 'https://docs.regolo.ai/getting-started/sign-up/',
       testUrl: 'https://api.regolo.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1060,7 +1060,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://replicate.com/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/replicate',
+      keyUrl: 'https://replicate.com',
       testUrl: 'https://api.replicate.com/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1075,7 +1075,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://requesty.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/requesty',
+      keyUrl: 'https://requesty.ai',
       testUrl: 'https://router.requesty.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -1090,7 +1090,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://routeway.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/routeway',
+      keyUrl: 'https://routeway.ai',
       testUrl: 'https://api.routeway.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -1105,7 +1105,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.runcrate.ai/inference/free',
     api: {
-      keyUrl: 'https://free-llm.com/provider/runcrate',
+      keyUrl: 'https://www.runcrate.ai',
       testUrl: 'https://api.runcrate.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -1120,7 +1120,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.sailresearch.com/pricing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/sail-research',
+      keyUrl: 'https://docs.sailresearch.com',
       testUrl: 'https://api.sailresearch.com/v1/models',
       freeTier: 'freeModels',
     },
@@ -1135,7 +1135,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.sarvam.ai/api-pricing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/sarvam-ai',
+      keyUrl: 'https://www.sarvam.ai',
       testUrl: 'https://api.sarvam.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1150,7 +1150,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://console.scaleway.com/generative-api/models',
     api: {
-      keyUrl: 'https://free-llm.com/provider/scaleway',
+      keyUrl: 'https://console.scaleway.com/generative-api/models',
       testUrl: 'https://api.scaleway.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1165,7 +1165,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.sea-lion.ai/guides/inferencing/api',
     api: {
-      keyUrl: 'https://free-llm.com/provider/sea-lion',
+      keyUrl: 'https://sea-lion.ai',
       testUrl: 'https://api.sea-lion.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -1180,7 +1180,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.sensenova.cn/token-plan',
     api: {
-      keyUrl: 'https://free-llm.com/provider/sensenova',
+      keyUrl: 'https://www.sensenova.cn',
       testUrl: 'https://token.sensenova.cn/v1/models',
       freeTier: 'freeModels',
     },
@@ -1195,7 +1195,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://simplellm.eu/docs/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/simplellm',
+      keyUrl: 'https://simplellm.eu',
       testUrl: 'https://api.simplellm.eu/v1/models',
       freeTier: 'freeModels',
     },
@@ -1210,7 +1210,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.tencentcloud.com/act/pro/tokenhub',
     api: {
-      keyUrl: 'https://free-llm.com/provider/tencent-tokenhub',
+      keyUrl: 'https://www.tencentcloud.com',
       testUrl: 'https://tokenhub-intl.tencentcloudmaas.com/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1225,7 +1225,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://tokenharbor.ai',
     api: {
-      keyUrl: 'https://free-llm.com/provider/token-harbor',
+      keyUrl: 'https://tokenharbor.ai',
       testUrl: 'https://tokenharbor.ai/v1/models',
       freeTier: 'freeModels',
     },
@@ -1240,7 +1240,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://uncensoredlabs.dev/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/uncensoredlabs',
+      keyUrl: 'https://uncensoredlabs.dev',
       testUrl: 'https://uncensoredlabs.dev/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1255,7 +1255,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://console.upstage.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/upstage',
+      keyUrl: 'https://console.upstage.ai',
       testUrl: 'https://api.upstage.ai/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1270,7 +1270,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://vercel.com/ai-gateway',
     api: {
-      keyUrl: 'https://free-llm.com/provider/vercel-ai-gateway',
+      keyUrl: 'https://vercel.com/ai-gateway',
       testUrl: 'https://ai-gateway.vercel.sh/v1/models',
       freeTier: 'freeModels',
     },
@@ -1285,7 +1285,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.vlm.run/gateway/rate-limits',
     api: {
-      keyUrl: 'https://free-llm.com/provider/vlm-run',
+      keyUrl: 'https://vlm.run',
       testUrl: 'https://gateway.vlm.run/v1/openai/models',
       freeTier: 'trialCredits',
     },
@@ -1300,7 +1300,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://www.volcengine.com/product/ark',
     api: {
-      keyUrl: 'https://free-llm.com/provider/volcengine-ark',
+      keyUrl: 'https://www.volcengine.com/product/ark',
       testUrl: 'https://ark.cn-beijing.volces.com/api/v3/models',
       freeTier: 'trialCredits',
     },
@@ -1315,7 +1315,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.voyageai.com/docs/pricing',
     api: {
-      keyUrl: 'https://free-llm.com/provider/voyage-ai',
+      keyUrl: 'https://dashboard.voyageai.com',
       testUrl: 'https://api.voyageai.com/v1/models',
       freeTier: 'trialCredits',
     },
@@ -1330,7 +1330,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://z.ai/',
     api: {
-      keyUrl: 'https://free-llm.com/provider/z-ai',
+      keyUrl: 'https://z.ai',
       testUrl: 'https://api.z.ai/api/paas/v4/models',
       freeTier: 'freeModels',
     },
@@ -1345,7 +1345,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://docs.bigmodel.cn/cn/guide/start/model-overview',
     api: {
-      keyUrl: 'https://free-llm.com/provider/zhipu-bigmodel',
+      keyUrl: 'https://open.bigmodel.cn',
       testUrl: 'https://open.bigmodel.cn/api/paas/v4/models',
       freeTier: 'freeModels',
     },
@@ -1360,7 +1360,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultLimitKind: 'daily',
     website: 'https://zro.moonmath.ai',
     api: {
-      keyUrl: 'https://free-llm.com/provider/zro',
+      keyUrl: 'https://zro.moonmath.ai',
       testUrl: 'https://zro.moonmath.ai/v1/models',
       freeTier: 'freeModels',
     },

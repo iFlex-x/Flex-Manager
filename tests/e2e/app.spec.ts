@@ -127,6 +127,16 @@ test('API key vault tests, persists, backs up and removes a key', async ({ page 
 
   const card = page.locator('[data-api-provider="mistral"]')
   await expect(card).toContainText('Free tier')
+  // The "Get a free key" button must open the provider's own official site — never the aggregator.
+  await expect(card.getByRole('link', { name: 'Get API key' })).toHaveAttribute(
+    'href',
+    'https://console.mistral.ai/api-keys',
+  )
+  const googleCard = page.locator('[data-api-provider="google-ai-studio"]')
+  await expect(googleCard.getByRole('link', { name: 'Get API key' })).toHaveAttribute(
+    'href',
+    'https://aistudio.google.com',
+  )
   await card.getByLabel('API key').fill('bad-key')
   await card.getByRole('button', { name: 'Test connection' }).click()
   await expect(card.locator('.status-pill')).toHaveText('Key rejected')

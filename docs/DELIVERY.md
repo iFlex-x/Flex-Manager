@@ -37,6 +37,12 @@
 - تب «کلیدهای API» در صفحه‌ی اکانت‌ها؛ سایدبار همچنان ۸ آیتم دارد.
 - ۱۲ سرویس‌دهنده‌ی سازگار با فراخوانی مستقیم مرورگر: Mistral، Hugging Face، Qwen، Zhipu AI، DeepSeek، SiliconFlow، DeepInfra، Novita AI، MiniMax، Nebius، StepFun و Baichuan.
 
+## افزوده‌های/تغییرات v2.2.1
+
+- دکمه‌ی «دریافت کلید API» برای ۷۴ سرویس‌دهنده‌ی افزوده‌شده در v2.2.0 به‌جای صفحه‌ی تجمیعی free-llm.com، به **سایت رسمی خودِ هر هوش مصنوعی** لینک می‌شود (DeepInfra → `deepinfra.com/dash/keys`، Regolo.ai → صفحه‌ی رسمی Sign Up & API Keys در مستندات).
+- هر ۸۶ لینک دریافت کلید با مرورگر واقعی (Playwright + fetch) راستی‌آزمایی شده است؛ همه به سایت/داشبورد رسمی خود هر سرویس‌دهنده می‌رسند.
+- تست واحد محافظتی: هیچ سرویس‌دهنده‌ای نباید کلید لینک http یا ارجاع به free-llm.com داشته باشد؛ E2E هم لینک‌های رسمی (Mistral، Google AI Studio) را بررسی می‌کند.
+
 ## افزوده‌های v2.2.0
 
 - گسترش گنجینه‌ی کلید API از ۱۲ به **۸۶ سرویس‌دهنده**، با افزودن ۷۴ سرویس از کاتالوگ Free-LLM Router (Google AI Studio، Cohere، Requesty، Groq، OpenRouter، Cloudflare Workers AI، NVIDIA NIM، Z.AI، ModelScope، SiliconFlow، AIHubMix، Fireworks AI، Cerebras و…).
@@ -87,7 +93,7 @@
 
 `npm run smoke:live` → بررسی سایت منتشرشده با Chrome
 
-- وجود `#root`، `data-app-version="v2.2.0"`، عنوان و ۸ کارت داشبورد.
+- وجود `#root`، `data-app-version="v2.2.1"`، عنوان و ۸ کارت داشبورد.
 - باز شدن مستقیم `/tools` و حفظ صفحه پس از reload.
 - رندر گنجینه‌ی API با ۸۶ سرویس‌دهنده و هشدار امنیتی.
 - کشوی موبایل، ریل تبلت و نبود overflow.

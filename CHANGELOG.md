@@ -2,6 +2,18 @@
 
 All notable changes to Flex Manager are documented here.
 
+## [2.2.1] — 2026-12-10
+
+### Fixed
+
+- The «Get API key» button for the 74 vault providers imported from the Free-LLM Router catalog now opens each provider's **own official site** instead of the aggregator's page. Every one of the 86 key links was verified in a real browser (Playwright + fetch fallback); DeepInfra now points to `deepinfra.com/dash/keys` and Regolo.ai to its official Sign Up & API Keys docs page.
+- Added a unit guard (`tests/unit/providers.test.ts`): every API provider must have an HTTPS key link and none may point to the `free-llm.com` aggregator.
+- Added E2E assertions that the vault's «Get API key» links resolve to the official sites (Mistral, Google AI Studio).
+
+### Changed
+
+- Version bumped to `v2.2.1`.
+
 ## [2.2.0] — 2026-12-10
 
 ### Added
