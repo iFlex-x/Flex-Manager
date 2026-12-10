@@ -51,7 +51,7 @@ async function inspect(page, lang, label, width, height) {
     })
     .click()
   const apiCards = await page.locator('.api-card').count()
-  if (apiCards !== 12) problems.push(`api cards=${apiCards}`)
+  if (apiCards !== 86) problems.push(`api cards=${apiCards}`)
   const apiOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   )

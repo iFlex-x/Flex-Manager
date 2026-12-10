@@ -63,11 +63,21 @@ export default function ApiVault() {
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [visible, setVisible] = useState<Record<string, boolean>>({})
   const [testing, setTesting] = useState<string | null>(null)
+  const [search, setSearch] = useState('')
 
-  const configured = providers.filter(
+  const allProviders = providers
+  const filteredProviders = allProviders.filter(
+    (provider) =>
+      !search ||
+      provider.name.toLowerCase().includes(search.toLowerCase()) ||
+      provider.short.toLowerCase().includes(search.toLowerCase()) ||
+      provider.id.toLowerCase().includes(search.toLowerCase()),
+  )
+
+  const configured = filteredProviders.filter(
     (provider) => connectionFor(data.apiConnections, provider.id)?.key,
   ).length
-  const connected = providers.filter(
+  const connected = filteredProviders.filter(
     (provider) => connectionFor(data.apiConnections, provider.id)?.status === 'connected',
   ).length
   const busy = testing !== null
@@ -134,16 +144,23 @@ export default function ApiVault() {
 
       <div className="api-toolbar">
         <span className="api-count">
-          {fmt(t.providersConfigured, { count: configured, total: providers.length })}
+          {fmt(t.providersConfigured, { count: configured, total: allProviders.length })}
         </span>
         <span className="api-count is-connected">
           {fmt(t.providersConnected, { count: connected })}
         </span>
         <span className="api-free-note">{t.freeTierNote}</span>
+        <input
+          className="api-search"
+          type="search"
+          placeholder={t.providersSearch}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
       </div>
 
       <div className="api-grid">
-        {providers.map((provider) => {
+        {filteredProviders.map((provider) => {
           const connection = connectionFor(data.apiConnections, provider.id)
           const status: ApiStatus = connection?.status ?? 'untested'
           const isTesting = testing === provider.id

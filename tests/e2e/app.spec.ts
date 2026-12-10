@@ -123,7 +123,7 @@ test('API key vault tests, persists, backs up and removes a key', async ({ page 
     page.getByText('Connect your AI providers with keys that stay in this browser'),
   ).toBeVisible()
   await expect(page.getByText('Keys stay in this browser')).toBeVisible()
-  await expect(page.locator('.api-card')).toHaveCount(12)
+  await expect(page.locator('.api-card')).toHaveCount(86)
 
   const card = page.locator('[data-api-provider="mistral"]')
   await expect(card).toContainText('Free tier')

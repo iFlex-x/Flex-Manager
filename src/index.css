@@ -2029,6 +2029,17 @@ svg {
   font-size: 9.5px;
 }
 
+.api-search {
+  margin-inline-start: 20px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-size: 11px;
+  width: 190px;
+}
+
 .api-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

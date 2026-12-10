@@ -229,6 +229,7 @@ export interface Dict {
   freeTierTokens: string
   providersConfigured: string
   providersConnected: string
+  providersSearch: string
   freeTierNote: string
   includeApiKeys: string
   includeApiKeysHint: string
@@ -581,6 +582,7 @@ export const DICTS: Record<Lang, Dict> = {
     freeTierTokens: 'Free starter tokens',
     providersConfigured: '{count} of {total} configured',
     providersConnected: '{count} connected',
+    providersSearch: 'Search providers…',
     freeTierNote: 'Free-tier details are set by each provider and can change.',
     includeApiKeys: 'Include API keys in export',
     includeApiKeysHint: 'Excluded by default. Enable only if you need keys restored.',
@@ -946,6 +948,7 @@ export const DICTS: Record<Lang, Dict> = {
     freeTierTokens: 'توکن رایگان شروع',
     providersConfigured: '{count} از {total} تنظیم‌شده',
     providersConnected: '{count} متصل',
+    providersSearch: 'جستجوی سرویس‌دهنده…',
     freeTierNote: 'جزئیات سطح رایگان را هر سرویس‌دهنده تعیین می‌کند و ممکن است تغییر کند.',
     includeApiKeys: 'قرار دادن کلیدهای API در خروجی',
     includeApiKeysHint: 'به‌طور پیش‌فرض حذف می‌شوند. فقط اگر به بازیابی کلیدها نیاز دارید فعال کنید.',
